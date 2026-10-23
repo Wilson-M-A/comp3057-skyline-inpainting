@@ -1,0 +1,69 @@
+{
+  "pilot_images": 30,
+  "working_resolution": 256,
+  "mask_sizes": [
+    32,
+    64
+  ],
+  "masks_per_image_and_size": 5,
+  "seed": 0,
+  "authors_in_pilot": {
+    "ElsaEsthers": 1,
+    "Daderot": 1,
+    "Francisco Anzola": 2,
+    "Hung Hom Promenade": 1,
+    "User:Ahleong": 1,
+    "Lanáltiran Enguerrade": 1,
+    "文子言木": 1,
+    "Shangdaimen": 1,
+    "jetsun": 1,
+    "Seader": 1,
+    "RosewoodavenueandMcdullstatue": 2,
+    "Ralf Roletschek": 3,
+    "KimonBerlin": 1,
+    "Stewart~惡龍": 1,
+    "Simon_sees from Australia": 1,
+    "Maksym Kozlenko": 1,
+    "Chong Fat": 1,
+    "Ydjames": 1,
+    "WiNG": 1,
+    "Baycrest": 2,
+    "ken93110": 1,
+    "Terence Ong": 1,
+    "Robin Hickmott": 1,
+    "Avenue McDull statue": 1,
+    "Roger Price from Hong Kong, Hong Kong": 1
+  },
+  "dark_images_mean_lum_lt_60": 0,
+  "mean_luminance_min_max": [
+    81.5,
+    176.4
+  ],
+  "measured_masked_region_error": {
+    "mask_32": {
+      "mean": {
+        "MAE_mean": 48.58,
+        "MAE_std": 13.73,
+        "MSE_mean": 3429.0
+      },
+      "telea": {
+        "MAE_mean": 14.23,
+        "MAE_std": 6.21,
+        "MSE_mean": 644.4
+      }
+    },
+    "mask_64": {
+      "mean": {
+        "MAE_mean": 48.05,
+        "MAE_std": 14.13,
+        "MSE_mean": 3343.0
+      },
+      "telea": {
+        "MAE_mean": 18.86,
+        "MAE_std": 7.11,
+        "MSE_mean": 1015.2
+      }
+    }
+  },
+  "note": "Pixel scale 0-255, error over the covered square only. Mean/std across pilot images."
+}

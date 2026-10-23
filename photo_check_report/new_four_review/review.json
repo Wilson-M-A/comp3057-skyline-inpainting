@@ -1,0 +1,83 @@
+{
+  "date": "2026-10-23",
+  "scope_originals": 278,
+  "old_originals": 274,
+  "unique_pairs": 1102,
+  "exact_duplicates_involving_targets": 0,
+  "pixel_duplicates_involving_targets": 0,
+  "ultrawide_threshold": 2.5,
+  "reviews": [
+    {
+      "file": "710ef0f12e_-_panoramio.jpg",
+      "skyline": "符合：楼群轮廓完整，红帆船只占较小部分。",
+      "decision": "建议保留；与同来源照片保守分组。",
+      "group": "ken93110_2013_harbour",
+      "similar": [
+        "_-_panoramio.jpg",
+        "85a0306488_-_panoramio.jpg"
+      ],
+      "note": "未发现明确近重复。与 _-_panoramio.jpg 的建筑区域重合，但船、码头前景及取景范围不同；与 85a0306488 同作者、同一原站上传日期、相近场景，作为保守分组，而非认定为同一原片或同一拍摄时刻。",
+      "width": 1280,
+      "height": 720,
+      "ratio": 1.7778,
+      "author": "ken93110",
+      "date_taken": "9 May 2013 (original upload date)",
+      "exact_duplicate_found": false,
+      "ultrawide": false
+    },
+    {
+      "file": "85a0306488_-_panoramio.jpg",
+      "skyline": "边界候选：步道、栏杆、灯柱、人物占比较大，天际线为背景。",
+      "decision": "若采用“天际线为主体”的严格口径，建议排除；宽松口径可保留并分组。",
+      "group": "ken93110_2013_harbour",
+      "similar": [
+        "710ef0f12e_-_panoramio.jpg",
+        "_-_panoramio.jpg",
+        "Tsim_Sha_Tsui_Hong_Kong_-_panoramio_-_ken93110_3_.jpg"
+      ],
+      "note": "未发现明确近重复。与 Tsim_Sha_Tsui_Hong_Kong_-_panoramio_-_ken93110_3_.jpg 为同一星光大道设施附近、同作者，但机位、朝向、天气和人群不同；该旧图元数据记录为 2016 年，不应据此称为连拍。做严格的作者隔离时可将 ken93110 的 8 张照片整体归组。",
+      "width": 1280,
+      "height": 720,
+      "ratio": 1.7778,
+      "author": "ken93110",
+      "date_taken": "9 May 2013 (original upload date)",
+      "exact_duplicate_found": false,
+      "ultrawide": false
+    },
+    {
+      "file": "8b42433042.jpg",
+      "skyline": "符合：港岛楼群轮廓清楚，右侧步道为次要前景；天空占比较大。",
+      "decision": "建议保留，但必须与 32e06bfe20.jpg 同组划分；也可二选一。",
+      "group": "hung_hom_promenade_dusk",
+      "similar": [
+        "32e06bfe20.jpg"
+      ],
+      "note": "与 32e06bfe20.jpg 场景明显相似，含同一组建筑、瑰丽酒店、海滨栏杆，视角/焦距、云层、水面和行人不同。局部特征匹配经几何验证得到 45 个内点（反向 44），支持建筑区域重合。不能认定为同一原片或连拍；本地元数据记录日期分别为 2026-05-05 和 2026-05-12。未发现与原有 274 张照片的明确近重复。",
+      "width": 1280,
+      "height": 1120,
+      "ratio": 1.1429,
+      "author": "Hung Hom Promenade",
+      "date_taken": "2026-05-05",
+      "exact_duplicate_found": false,
+      "ultrawide": false
+    },
+    {
+      "file": "32e06bfe20.jpg",
+      "skyline": "符合：港岛天际线可辨，右侧及下方栏杆较显著，属于含步道的天际线景观。",
+      "decision": "建议保留，但必须与 8b42433042.jpg 同组划分；也可二选一。",
+      "group": "hung_hom_promenade_dusk",
+      "similar": [
+        "8b42433042.jpg"
+      ],
+      "note": "与 8b42433042.jpg 为同作者、相近机位、相似黄昏场景，取景更宽、建筑更小。与原有夜景/湾仔海滨照片存在共同地标，但未发现明确近重复。",
+      "width": 1280,
+      "height": 960,
+      "ratio": 1.3333,
+      "author": "Hung Hom Promenade",
+      "date_taken": "2026-05-12",
+      "exact_duplicate_found": false,
+      "ultrawide": false
+    }
+  ],
+  "limitations": "相似度检索、局部特征及目视检查不能保证检出所有裁剪、变换或共同来源；本次未创建或审计 train/val/test 划分。"
+}

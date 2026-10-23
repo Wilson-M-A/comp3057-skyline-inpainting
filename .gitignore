@@ -1,0 +1,32 @@
+# 原则：git 只管代码、文档，以及"怎么得到数据"的记录（metadata、清单）；
+# 图片和能用脚本重新生成的东西都不进仓库。
+
+# ---- 图片：可以用 fetch_commons_v2.py 重新下载，或由脚本重新生成 ----
+# 以后要提交报告用的图（例如 results/figures/），在这里加一行 "!路径" 作为例外
+*.jpg
+*.jpeg
+*.png
+*.gif
+*.webp
+
+# ---- 下载日志（关键信息已经写进 download_info.json）----
+*.log
+
+# ---- 将来训练产生的东西：模型权重、实验输出 ----
+*.pt
+*.pth
+*.ckpt
+runs/
+checkpoints/
+
+# ---- Python / Jupyter ----
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# ---- 系统和编辑器 ----
+.DS_Store
+.idea/
+.vscode/
+.Rhistory
+~$*.docx
