@@ -88,6 +88,7 @@ Proposal 要改的地方统一记在 **proposal/proposal_revisions.md**，以后
 4. 排除或单独处理 4 张超宽全景，以及明显不是天际线的图（如铜像、地图、酒店室内）。
 
 ## 5. 脚本与环境
+- Git（2026-10-23 初始化，分支 main，首个提交 6df12f0）：只追踪代码、文档、metadata 和各种清单；图片、日志、模型权重、.idea 等写在 .gitignore 里。以后要提交报告用的图，就在 .gitignore 里加 `!路径` 作为例外。仓库里设置了 core.quotepath=false，让中文文件名正常显示。没有远程仓库。
 - fetch_commons.py：已运行成功（Commons 官方 API，标准库即可，Pillow 可选用于近似重复检测）。
 - pilot_check.py：2026-10-22 已在 patchrec 环境用真实数据跑通（结果见第 6 节）。作用：每个分组取 1 张、每位摄影师最多 3 张，凑约 30 张 pilot；缩放到 256×256；随机遮挡 32 和 64；在遮挡区域实测均值填充和 Telea 的 MAE/MSE；输出 pilot_results.json、pilot_files.txt、pilot_panels.jpg。
   用法：python3 pilot_check.py --data data_raw --out pilot_out
