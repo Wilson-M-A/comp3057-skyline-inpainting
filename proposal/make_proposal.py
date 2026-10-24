@@ -31,51 +31,54 @@ SECTIONS = [
         "Data: Wikimedia Commons category Hong Kong skylines (Hong Kong Island), "
         "https://commons.wikimedia.org/wiki/Category:Hong_Kong_skylines_(Hong_Kong_Island), main category only, "
         "all 278 files downloaded via the Commons API on 23 October 2026 (all CC, CC0 or public domain; authors "
-        "recorded). Measured: 0 exact duplicates, 40 files with a near-duplicate, 4 wide panoramas; 86 files (31%) "
-        "come from two uploader names with matching frame numbers and views, i.e. one hotel-window source; a visual "
-        "check flagged 39 files whose main subject is a person, ship, road or pier. Pilot: 30 images (one per "
+        "recorded). Measured: 0 exact duplicates, 4 wide panoramas; a visual check found 88 near-identical photos in "
+        "13 burst series and 39 files whose main subject is a person, ship, road or pier. Pilot: 30 images (one per "
         "filename group, at most 3 per author) at 256×256, 5 random squares per image and size. Masked MAE (0–255 "
         "scale): mean-colour fill 47.8 (32 px) and 47.1 (64 px); OpenCV Telea inpainting 14.1 ± 6.3 (32 px) and "
-        "18.3 ± 7.0 (64 px). The pilot showed that Telea is plausible on sky and water but smears building edges and "
-        "night lights. Expected, not measured: the U-Net should beat Telea on 64 px squares (masked MAE about 15) "
-        "but may only match it on 32 px squares.",
+        "18.3 ± 7.0 (64 px), ± = std across images. The pilot showed that Telea is plausible on sky and water but smears building edges and "
+        "night lights. Expected, not measured: the U-Net's advantage should be larger on 64 px squares (masked MAE "
+        "below Telea's 18.3), since it can learn edges and repeated textures; on 32 px squares it may only match "
+        "Telea's 14.1, as most covered pixels are near the border. The experiments will test this.",
     ]),
     ("3 Basic functionality and neural model", [
-        "(1) Group photographs (filename series, near-duplicates, the hotel source) with union-find and split whole "
+        "(1) Group photographs (filename series, near-duplicates, visual similarity) with union-find and split whole "
         "groups into training, validation and test (about 70/15/15) before making masked copies; masks of 32 and "
         "64 px at random locations. (2) Train a network on the masked RGB image plus a binary mask; output = mask × "
         "prediction + (1 − mask) × input, so observed pixels are kept; L1 loss on the square. (3) A demo that takes a "
         "new photograph and a user-chosen square and returns the masked input and reconstruction. (4) Compare with "
-        "simple fills on fixed test masks: masked MAE/MSE per mask size, successes and failures. Network: a small "
-        "U-Net (four levels, a few million parameters) "
-        "trained from scratch: about 280 images are too few for a large GAN, an M3 Pro GPU trains it at 256×256 in "
-        "hours, and no pretrained encoder keeps the ablations clean.",
+        "simple fills using fixed test masks; report masked MAE/MSE separately for each mask size and show "
+        "successful and failed reconstructions. Network: a small "
+        "U-Net (four levels, a few million parameters) trained from scratch; it suits our data (about 280 images, too "
+        "few for a large GAN) and computing resources (an Apple M3 Pro laptop GPU).",
     ]),
     ("4 Two custom innovation modules", [
         [("Module 1  Edge-guided reconstruction ", True),
-         ("(adapted from EdgeConnect, Nazeri et al., 2019). Problem: an L1-trained U-Net fills squares with blur and "
-          "loses building outlines and the skyline–sky boundary. Input: masked greyscale image, Canny edges of the "
-          "observed region and the mask. Output: a predicted edge map inside the square, fed to the U-Net as a fifth "
-          "input channel. Build: a small edge CNN trained with binary cross-entropy on Canny edges of the original, "
-          "then frozen. Evaluation: masked MAE/MSE, SSIM and edge F1 inside the square.", False)],
-        [("Module 2  Contextual-attention bottleneck ", True),
-         ("(simplified from Yu et al., 2018). Problem: for 64 px squares the network rarely sees matching texture, "
-          "yet skylines repeat windows, floors and water. Input: the bottleneck feature map and the downsampled mask. "
-          "Output: covered-position features replaced by a softmax-weighted sum (cosine similarity) of observed "
-          "features, fused by a 1×1 convolution. Evaluation: masked MAE/MSE for 64 vs 32 px and for "
-          "building-dense squares.", False)],
+         ("(adapted from EdgeConnect, Nazeri et al., 2019). Problem: an L1-trained U-Net blurs the square and "
+          "loses building outlines. Input: masked greyscale image, the mask, and Canny "
+          "edges of the masked image with the square's own border edges removed; full-image edges serve only as "
+          "training targets. Output: a predicted edge map inside the square, fed to the U-Net as a fifth input "
+          "channel. Build: a small edge CNN trained on the training split only with binary cross-entropy, then "
+          "frozen. Evaluation: masked MAE/MSE, SSIM and edge F1 inside the square.", False)],
+        [("Module 2  Contextual-attention layer ", True),
+         ("(simplified from Yu et al., 2018). Problem: a plain U-Net has no explicit way to copy similar texture from "
+          "far away, yet skylines repeat windows and floors. Input: the 64×64 decoder feature map (the 16×16 "
+          "bottleneck is too coarse) and the mask. Output: covered-position features "
+          "replaced by a softmax-weighted sum (cosine similarity) of features at observed positions only, fused by a "
+          "1×1 convolution. Evaluation: masked MAE/MSE per mask size and on building-dense squares.", False)],
     ]),
     ("5 Baseline and evaluation", [
-        "Simple baseline: OpenCV Telea inpainting (neighbouring-pixel interpolation), with mean-colour fill as a floor; "
-        "both are separate from the U-Net. About 15% of photographs are held out as whole groups before masking; the "
-        "hotel source stays in training, so test images come from other photographers. Test masks are generated once "
-        "with a fixed seed, saved and shared by every method; the test set is not used for tuning. Metrics: "
+        "Simple non-learning baselines: OpenCV Telea inpainting, and mean-colour fill as a floor. Validation and test (about 15% each) are whole groups of skyline photos, "
+        "held out before masking. The 88 burst-series photos stay in training, so no near-copy leaks into the test "
+        "set and no series dominates it; the 4 panoramas and 39 non-skyline files also stay in training, as they "
+        "should still teach edges and textures. Fixed-seed test masks are "
+        "shared by every method; the test set is not used for tuning. Metrics: "
         "masked MAE and MSE per mask size, plus PSNR/SSIM. Experiments: basic only, basic + Module 1, "
         "basic + Module 2 and basic + both, 3 seeds each (mean ± std), same test masks.",
     ]),
     ("6 AI use and evidence of your work", [
-        "I used Claude (Anthropic) to discuss the topic, write the download and pilot scripts and draft this text. "
-        "I ran the scripts, checked every measured number and image, and can provide the conversation records.",
+        "I used Claude (Anthropic) to discuss the topic, write the download and pilot scripts and draft this text, "
+        "and ChatGPT (OpenAI) to review the draft. I ran the scripts, checked every measured number and image, and "
+        "can provide the conversation records.",
     ]),
 ]
 
