@@ -1,0 +1,38 @@
+{
+  "device": "cpu",
+  "torch": "2.14.1",
+  "source_checkpoint_sha256": "bd3d814a665a9cc7b24dc7e864525d3883e3a54d8d4cd172e3563cac6620833a",
+  "input_sha256": "fee5b37b58ea34414539ebde27651ef64075f34734fb7e367879dbc10ff0a9eb",
+  "steps_per_arm": 192,
+  "batch_size": 8,
+  "training_draws_per_arm": 1536,
+  "seed": 42,
+  "learning_rate": 0.0001,
+  "optimizer": "fresh Adam in each arm",
+  "validation_photos": 61,
+  "validation_holes": 610,
+  "selection": "fixed final optimizer step",
+  "scores": [
+    {
+      "arm": "epoch93_before_training",
+      "optimizer_steps": 0,
+      "mae_32": 16.711295562889983,
+      "mae_64": 21.599984071205494,
+      "macro_mae": 19.15563981704774
+    },
+    {
+      "arm": "original_290",
+      "optimizer_steps": 192,
+      "mae_32": 17.18910930819592,
+      "mae_64": 21.725263985897378,
+      "macro_mae": 19.457186647046647
+    },
+    {
+      "arm": "updated_389",
+      "optimizer_steps": 192,
+      "mae_32": 16.665813615464945,
+      "mae_64": 21.64289904616558,
+      "macro_mae": 19.15435633081526
+    }
+  ]
+}

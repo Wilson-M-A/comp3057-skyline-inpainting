@@ -1,0 +1,12 @@
+{
+  "device": "Tesla T4",
+  "pytorch": "2.14.1+cu130",
+  "seed": 42,
+  "epochs": 30,
+  "batch_size": 8,
+  "best_epoch": 29,
+  "checked_outside_max": 0,
+  "train_count": 290,
+  "val_count": 61,
+  "validation_cases": 610
+}

@@ -1,0 +1,32 @@
+{
+  "variant": "B",
+  "device": "Tesla T4",
+  "pytorch": "2.14.1+cu130",
+  "seed": 42,
+  "start_epoch": 48,
+  "start_mae": 20.212105157156003,
+  "start_weight_sha256": "a300c6426f83f7424cc2a578b31e867f3557d439c3675c211be912ee2a3fea5b",
+  "last_epoch": 68,
+  "best_epoch": 68,
+  "best_mae": 19.70074961543144,
+  "best_new_epoch": 68,
+  "best_new_mae": 19.70074961543144,
+  "epochs_run": 20,
+  "patience": 8,
+  "max_extra_epochs": 20,
+  "optimizer": "fresh Adam",
+  "lr": 0.0001,
+  "batch_size": 8,
+  "adversarial_weight": 0.01,
+  "disc_lr": 0.0001,
+  "validation_photos": 61,
+  "validation_holes": 610,
+  "example_indices": [
+    5,
+    6,
+    297,
+    295,
+    96,
+    97
+  ]
+}

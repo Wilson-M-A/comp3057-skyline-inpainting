@@ -1,0 +1,716 @@
+[
+  {
+    "group": "sh-25dc0e4b8ff636",
+    "ids": [
+      38,
+      47
+    ],
+    "files": [
+      "photos/上海/Lujiazui_2016.jpg",
+      "photos/上海/Lujiazui_2008.jpg"
+    ],
+    "decision": "建议拆分",
+    "reason": "2008 与 2016 年陆家嘴；建筑存量明显变化，不能以同作者作为近重复依据。"
+  },
+  {
+    "group": "sh-1422c3ac9278e4",
+    "ids": [
+      61,
+      62,
+      63
+    ],
+    "files": [
+      "photos/上海/上海浦东陆家嘴.jpg",
+      "photos/上海/Qiantan_Youcheng_Park_11.jpg",
+      "photos/上海/Qiantan_Youcheng_Park,_Shanghai_2.jpg"
+    ],
+    "decision": "建议拆分",
+    "reason": "61 是陆家嘴，62/63 是前滩，楼群与构图不同；至少将 61 独立出来，62/63 也不是同图版本。"
+  },
+  {
+    "group": "SKY-31b5a65e6db9",
+    "ids": [
+      65,
+      335
+    ],
+    "files": [
+      "photos/曼哈顿/2019.11.05.153438_East_River_United_Nations_Roosevelt_Island_New_York_City.jpg",
+      "photos/曼哈顿/2019.11.05.154047_East_River_Chrysler_Building_Roosevelt_Island_New_York_City.jpg"
+    ],
+    "decision": "保留合理",
+    "reason": "同日东河拍摄，主要楼群有明显重叠，近距离变换视角；作为拍摄序列整组保留合理。"
+  },
+  {
+    "group": "SKY-053140dd406f",
+    "ids": [
+      66,
+      67
+    ],
+    "files": [
+      "photos/曼哈顿/2021-06-28_-_Downtown_Manhattan_Skyline_-_01.jpg",
+      "photos/曼哈顿/2021-06-28_-_Downtown_Manhattan_Skyline_-_02.jpg"
+    ],
+    "decision": "保留合理",
+    "reason": "同日、云层和楼群构图高度接近，宜保留同组。"
+  },
+  {
+    "group": "SKY-f6801388d897",
+    "ids": [
+      68,
+      71,
+      72,
+      73,
+      74,
+      75,
+      77,
+      78,
+      102,
+      134,
+      185,
+      342,
+      353
+    ],
+    "files": [
+      "photos/曼哈顿/2021-07-19_-_Downtown_Manhattan_Skyline.jpg",
+      "photos/曼哈顿/2025-10-23_-_NYC_Skyline_from_Hudson_River.jpg",
+      "photos/曼哈顿/2026-07-08_-_NYC_Skyline_from_Hudson_River.jpg",
+      "photos/曼哈顿/2026-08-03_-_Downtown_Manhattan_Skyline.jpg",
+      "photos/曼哈顿/2026-08-04_-_Downtown_Manhattan_Skyline.jpg",
+      "photos/曼哈顿/2026-08-06_-_Downtown_Manhattan_Skyline.jpg",
+      "photos/曼哈顿/2026-10-08_-_Downtown_Manhattan_Skyline.jpg",
+      "photos/曼哈顿/2026-10-19_-_Downtown_Manhattan_Skyline.jpg",
+      "photos/曼哈顿/chris-appano-0X7NZtB1cpw-unsplash.jpg",
+      "photos/曼哈顿/Lower_Manhattan_From_Jersey_City_Panorama_June_2017.jpg",
+      "photos/曼哈顿/suraj-gattani-eapLIEBWu7Y-unsplash.jpg",
+      "photos/曼哈顿/2025-10-23_-_WTC_from_Hudson_River.jpg",
+      "photos/曼哈顿/Hudson_Yards_skyline_in_Manhattan,_featuring_the_30_Hudson_Yards_tower.jpg"
+    ],
+    "decision": "建议拆分",
+    "reason": "353 为 Hudson Yards，其他多数为下曼哈顿，必须至少拆出 353；其余含多年份、多作者和不同取景，应按视觉关系细分。"
+  },
+  {
+    "group": "SKY-215bf342738a",
+    "ids": [
+      76,
+      347
+    ],
+    "files": [
+      "photos/曼哈顿/2026-10-06_-_WTC_&_Manhattan_Skyline.jpg",
+      "photos/曼哈顿/2026-10-06_-_Downtown_Manhattan_Skyline.jpg"
+    ],
+    "decision": "保留合理",
+    "reason": "同日下曼哈顿的宽景和近景，建筑区域重叠明显，保留同组较稳妥。"
+  },
+  {
+    "group": "SKY-e770d71c1533",
+    "ids": [
+      111,
+      112
+    ],
+    "files": [
+      "photos/曼哈顿/ed-mei-0PkE1SYNQkc-unsplash.jpg",
+      "photos/曼哈顿/ed-mei-y3YCSCW_hVg-unsplash.jpg"
+    ],
+    "decision": "待细分",
+    "reason": "云层、视角和主体占比不同；同作者不足以确认近重复，建议核对拍摄序列后决定。"
+  },
+  {
+    "group": "SKY-f929363faf73",
+    "ids": [
+      116,
+      117
+    ],
+    "files": [
+      "photos/曼哈顿/haydn-4w16om6PnHs-unsplash.jpg",
+      "photos/曼哈顿/haydn-7DL5j4kZl0I-unsplash.jpg"
+    ],
+    "decision": "待细分",
+    "reason": "相同地标但视角、光照和建筑遮挡关系不同；尚不能认定同图或连拍。"
+  },
+  {
+    "group": "SKY-a446a7dec1af",
+    "ids": [
+      120,
+      121
+    ],
+    "files": [
+      "photos/曼哈顿/ivan-rohovchenko-K0YNclYM_UU-unsplash.jpg",
+      "photos/曼哈顿/ivan-rohovchenko-vgZx4iIVdNg-unsplash.jpg"
+    ],
+    "decision": "待细分",
+    "reason": "不同侧面的下曼哈顿与明显不同光照，建议检查拍摄时间和来源，不应仅按作者合并。"
+  },
+  {
+    "group": "SKY-aba45a0ad3b2",
+    "ids": [
+      131,
+      132
+    ],
+    "files": [
+      "photos/曼哈顿/Lower_Manhattan_from_Governors_Island_September_2016_panorama_1.jpg",
+      "photos/曼哈顿/Lower_Manhattan_from_Governors_Island_September_2016_panorama_2.jpg"
+    ],
+    "decision": "保留合理",
+    "reason": "同一水域方向的近似构图，建筑布局和光照接近，保留同组合理。"
+  },
+  {
+    "group": "SKY-36dbf03f3a02",
+    "ids": [
+      133,
+      358,
+      359
+    ],
+    "files": [
+      "photos/曼哈顿/Lower_Manhattan_from_Jersey_City_November_2014.jpg",
+      "photos/曼哈顿/Lower_Manhattan_from_Jersey_City_November_2014_panorama_1.jpg",
+      "photos/曼哈顿/Lower_Manhattan_from_Jersey_City_November_2014_panorama_2.jpg"
+    ],
+    "decision": "保留合理",
+    "reason": "元数据同日同作者，普通幅面与全景有大量建筑细节重叠，保留同组。"
+  },
+  {
+    "group": "SKY-ebc7555ad60f",
+    "ids": [
+      137,
+      138
+    ],
+    "files": [
+      "photos/曼哈顿/Lower_Manhattan_from_Staten_Island_Ferry_February_2015_001.jpg",
+      "photos/曼哈顿/Lower_Manhattan_from_Staten_Island_Ferry_February_2015_002.jpg"
+    ],
+    "decision": "保留合理",
+    "reason": "同一渡轮视角系列，建筑位置高度重叠；水面变化不影响整组保留。"
+  },
+  {
+    "group": "SKY-b21eedadcc5f",
+    "ids": [
+      143,
+      360
+    ],
+    "files": [
+      "photos/曼哈顿/Lower_Manhattan_Skyline_from_Jersey_City_025.jpg",
+      "photos/曼哈顿/Lower_Manhattan_Skyline_from_Jersey_City_011.jpg"
+    ],
+    "decision": "待细分",
+    "reason": "两张视角和裁切跨度较大；可作为场景序列保守保留，但不能称为已确认近重复。"
+  },
+  {
+    "group": "SKY-e161ceb29f36",
+    "ids": [
+      145,
+      154,
+      155,
+      156
+    ],
+    "files": [
+      "photos/曼哈顿/Lower_Manhattan_skyline_from_Upper_New_York_Bay,_20231001_1031_0838.jpg",
+      "photos/曼哈顿/Manhattan_skyline_from_Upper_New_York_Bay,_20231001_1041_0889.jpg",
+      "photos/曼哈顿/Manhattan_skyline_from_Upper_New_York_Bay,_20231001_1043_0900.jpg",
+      "photos/曼哈顿/Manhattan_skyline_from_Upper_New_York_Bay,_20231001_1043_0903.jpg"
+    ],
+    "decision": "保留合理",
+    "reason": "同系列水面视角，连续平移/变焦且主体大量重叠，保留同组合理。"
+  },
+  {
+    "group": "SKY-d816be0b1031",
+    "ids": [
+      148,
+      158
+    ],
+    "files": [
+      "photos/曼哈顿/Lower_Manhattan_skylines_20250521.jpg",
+      "photos/曼哈顿/Manhattan_skylines_20240521.jpg"
+    ],
+    "decision": "保留合理",
+    "reason": "同日系列，近景与宽景包含相同主体，保守同组合理。"
+  },
+  {
+    "group": "SKY-32cc3b56f70e",
+    "ids": [
+      149,
+      150
+    ],
+    "files": [
+      "photos/曼哈顿/lumin-osity-8Qao01PpK1s-unsplash (1).jpg",
+      "photos/曼哈顿/lumin-osity-wHm7Onc_ELg-unsplash.jpg"
+    ],
+    "decision": "建议拆分",
+    "reason": "左图黄昏近景，右图白天宽景，视角与光照明显不同；缺少近重复证据。"
+  },
+  {
+    "group": "SKY-ca2d5e526261",
+    "ids": [
+      153,
+      372
+    ],
+    "files": [
+      "photos/曼哈顿/Manhattan_Skyline_from_Jersey_City_225.jpg",
+      "photos/曼哈顿/Manhattan_Skyline_from_Jersey_City_231.jpg"
+    ],
+    "decision": "保留合理",
+    "reason": "楼群位置、云层形态和水面环境相近，保留同组合理。"
+  },
+  {
+    "group": "SKY-5de94569d276",
+    "ids": [
+      166,
+      351
+    ],
+    "files": [
+      "photos/曼哈顿/Midtown_Manhattan_from_the_East_River_NY1.jpg",
+      "photos/曼哈顿/Floatplane_East_River_NY2.jpg"
+    ],
+    "decision": "待细分",
+    "reason": "两图共同包含中城建筑，但取景方向/遮挡关系不同；需结合拍摄时间确认是否同序列。"
+  },
+  {
+    "group": "SKY-a047018f4d7c",
+    "ids": [
+      169,
+      170,
+      171,
+      172
+    ],
+    "files": [
+      "photos/曼哈顿/New_York_City_skyline_06.jpg",
+      "photos/曼哈顿/New_York_City_skyline_07.jpg",
+      "photos/曼哈顿/New_York_City_skyline_10.jpg",
+      "photos/曼哈顿/New_York_City_Skyline_Panoramic_02.jpg"
+    ],
+    "decision": "待细分",
+    "reason": "169/170 连续视角明显，171 为远景，172 光照取景不同；建议至少复核 172 与前三张的关系。"
+  },
+  {
+    "group": "SKY-6ae1d9d15d25",
+    "ids": [
+      192,
+      193,
+      194
+    ],
+    "files": [
+      "photos/曼哈顿/zhen-yao-AkJIVdM3OKI-unsplash.jpg",
+      "photos/曼哈顿/zhen-yao-x9tnkb84cTM-unsplash.jpg",
+      "photos/曼哈顿/zhen-yao-xvn1nRZMhJI-unsplash.jpg"
+    ],
+    "decision": "保留合理",
+    "reason": "三张建筑布局和日照接近，横竖构图有大量主体重叠，宜同组。"
+  },
+  {
+    "group": "SKY-312a122fbf85",
+    "ids": [
+      195,
+      196,
+      197,
+      198,
+      199,
+      200
+    ],
+    "files": [
+      "photos/曼哈顿/zoshua-colah-12CVm3letog-unsplash.jpg",
+      "photos/曼哈顿/zoshua-colah-AtjN8xvrWi4-unsplash.jpg",
+      "photos/曼哈顿/zoshua-colah-e7DkIYqlL8s-unsplash.jpg",
+      "photos/曼哈顿/zoshua-colah-OPGyQyOm6CY-unsplash.jpg",
+      "photos/曼哈顿/zoshua-colah-pRLGl9dilCc-unsplash.jpg",
+      "photos/曼哈顿/zoshua-colah-YAZLGv8b6yc-unsplash.jpg"
+    ],
+    "decision": "待细分",
+    "reason": "包含多个方向和天气；195/199 与 198/200 各自较相近，可按实际拍摄关系细分。"
+  },
+  {
+    "group": "SKY-416d9e20cc62",
+    "ids": [
+      201,
+      212,
+      213,
+      223,
+      224,
+      239,
+      244,
+      266,
+      267
+    ],
+    "files": [
+      "photos/香港/04c05ce034_Hong_Kong_2017_-_1_263.jpg",
+      "photos/香港/29c4bf8635_Hong_Kong_2017_-_1_227.jpg",
+      "photos/香港/2efa0bc032_Hong_Kong_2017_-_1_392.jpg",
+      "photos/香港/82188223cd_Hong_Kong_2017_-_1_415.jpg",
+      "photos/香港/8271e667b5_Hong_Kong_2017_-_1_249.jpg",
+      "photos/香港/fd1b633c09_Hong_Kong_2017_-_1_257.jpg",
+      "photos/香港/Hong_Kong_(2017)_-_1,385.jpg",
+      "photos/香港/pexels-ana-benet-8243358.jpg",
+      "photos/香港/pexels-ana-benet-8243376.jpg"
+    ],
+    "decision": "待细分",
+    "reason": "混入不同作者、不同天气和不同楼群；201/212/244 等与 224/239、213/223、266/267 关系应分别核对。"
+  },
+  {
+    "group": "SKY-58c229d2c825",
+    "ids": [
+      216,
+      217,
+      218,
+      219,
+      220
+    ],
+    "files": [
+      "photos/香港/49537519801_be017b29ce_b.jpg",
+      "photos/香港/49537747222_79205e75bd_b.jpg",
+      "photos/香港/49537747312_af58404814_b.jpg",
+      "photos/香港/49537902711_30b703713d_b.jpg",
+      "photos/香港/49538128347_a7a396bb8f_b.jpg"
+    ],
+    "decision": "待细分",
+    "reason": "216–218 中环主体较相近，219/220 为湾仔方向，建议按主体重叠细分。"
+  },
+  {
+    "group": "SKY-7f5b511c7cdb",
+    "ids": [
+      222,
+      238
+    ],
+    "files": [
+      "photos/香港/7f5b511c7c_Hong_Kong_Skyline.jpg",
+      "photos/香港/d51dc9cdf4_Victoria_Harbour_-_Hong_Kong.jpg"
+    ],
+    "decision": "待细分",
+    "reason": "相同会展中心取景，但天气与比例不同，属于同视角边界案例，无法确认同图版本。"
+  },
+  {
+    "group": "SKY-acae3ea54b8b",
+    "ids": [
+      227,
+      231,
+      317
+    ],
+    "files": [
+      "photos/香港/Admiralty,_Hong_Kong_in_2015.JPG",
+      "photos/香港/Causeway_Bay_(sky_blue_version).JPG",
+      "photos/香港/Wan_Chai_in_2015.JPG"
+    ],
+    "decision": "建议拆分",
+    "reason": "金钟、铜锣湾、湾仔三个不同取景；同作者同年不足以证明近重复。"
+  },
+  {
+    "group": "SKY-687119b02ac6",
+    "ids": [
+      232,
+      257,
+      319
+    ],
+    "files": [
+      "photos/香港/Causeway_Bay_Buildings_2009.jpg",
+      "photos/香港/Hong_Kong_Island_Skyline_2009.jpg",
+      "photos/香港/Wan_Chai_Overview_2008.jpg"
+    ],
+    "decision": "建议拆分",
+    "reason": "铜锣湾、中环、湾仔不同楼群与光照，不宜一律标为近重复。"
+  },
+  {
+    "group": "SKY-488ed338f6ff",
+    "ids": [
+      234,
+      321
+    ],
+    "files": [
+      "photos/香港/Central_Skyline_viewed_from_Ocean_Terminal_Deck.jpg",
+      "photos/香港/Wan_Chai_Skyline_viewed_from_Ocean_Terminal_Deck.jpg"
+    ],
+    "decision": "建议拆分",
+    "reason": "雾天中环和湾仔分别朝向不同楼群，属于同类场景而非近重复。"
+  },
+  {
+    "group": "SKY-b228e08a61af",
+    "ids": [
+      236,
+      304
+    ],
+    "files": [
+      "photos/香港/christie-chau-QhcObh11GyA-unsplash.jpg",
+      "photos/香港/pexels-zonghaofeng-27573800.jpg"
+    ],
+    "decision": "待细分",
+    "reason": "IFC 相同地标，但视点、云层和比例不同；没有同图版本证据。"
+  },
+  {
+    "group": "SKY-4acfb0eed26d",
+    "ids": [
+      245,
+      246,
+      247,
+      248,
+      249,
+      250,
+      251
+    ],
+    "files": [
+      "photos/香港/Hong_Kong_(2017)_-_101.jpg",
+      "photos/香港/Hong_Kong_(2017)_-_102.jpg",
+      "photos/香港/Hong_Kong_(2017)_-_103.jpg",
+      "photos/香港/Hong_Kong_(2017)_-_105.jpg",
+      "photos/香港/Hong_Kong_(2017)_-_106.jpg",
+      "photos/香港/Hong_Kong_(2017)_-_107.jpg",
+      "photos/香港/Hong_Kong_(2017)_-_109.jpg"
+    ],
+    "decision": "待细分",
+    "reason": "同次拍摄序列内有多个主体；245/249、247/250 等关联较强，可保守按序列保留或细分。"
+  },
+  {
+    "group": "SKY-c25410a28b60",
+    "ids": [
+      252,
+      253,
+      254
+    ],
+    "files": [
+      "photos/香港/Hong_Kong_(2017)_-_500.jpg",
+      "photos/香港/Hong_Kong_(2017)_-_505.jpg",
+      "photos/香港/Hong_Kong_(2017)_-_506.jpg"
+    ],
+    "decision": "保留合理",
+    "reason": "同系列中环变焦图，主体存在连续重叠，保守同组合理。"
+  },
+  {
+    "group": "SKY-0dfa652ff8a4",
+    "ids": [
+      269,
+      270
+    ],
+    "files": [
+      "photos/香港/pexels-guillaume-kremer-2161367145-38820566.jpg",
+      "photos/香港/pexels-guillaume-kremer-2161367145-38820568.jpg"
+    ],
+    "decision": "建议拆分",
+    "reason": "一张中环、一张湾仔，同天气同作者不能说明近重复。"
+  },
+  {
+    "group": "SKY-2008a73ddcf6",
+    "ids": [
+      272,
+      273,
+      274,
+      275,
+      276,
+      277
+    ],
+    "files": [
+      "photos/香港/pexels-hson-40494510.jpg",
+      "photos/香港/pexels-hson-40494511.jpg",
+      "photos/香港/pexels-hson-40494512.jpg",
+      "photos/香港/pexels-hson-40494514.jpg",
+      "photos/香港/pexels-hson-40494516.jpg",
+      "photos/香港/pexels-hson-40494520.jpg"
+    ],
+    "decision": "待细分",
+    "reason": "272–276 围绕会展中心，277 是不同方向近景；至少复核 277 是否应独立。"
+  },
+  {
+    "group": "SKY-cd0b400955cc",
+    "ids": [
+      278,
+      279,
+      280
+    ],
+    "files": [
+      "photos/香港/pexels-james-knight-152662357-10563505.jpg",
+      "photos/香港/pexels-james-knight-152662357-10563509.jpg",
+      "photos/香港/pexels-james-knight-152662357-10563510.jpg"
+    ],
+    "decision": "建议拆分",
+    "reason": "蓝调湾仔、白天中环、暖光其他楼群，主体与时段明显不同。"
+  },
+  {
+    "group": "SKY-f420b930ee69",
+    "ids": [
+      282,
+      283
+    ],
+    "files": [
+      "photos/香港/pexels-jesschen-32108548.jpg",
+      "photos/香港/pexels-jesschen-32108549.jpg"
+    ],
+    "decision": "建议拆分",
+    "reason": "日落中环与白天湾仔，缺少近重复证据。"
+  },
+  {
+    "group": "SKY-84aa1f5f5f28",
+    "ids": [
+      284,
+      285,
+      286
+    ],
+    "files": [
+      "photos/香港/pexels-jimbear-1110167.jpg",
+      "photos/香港/pexels-jimbear-1195456.jpg",
+      "photos/香港/pexels-jimbear-3988297.jpg"
+    ],
+    "decision": "建议拆分",
+    "reason": "湾仔晴天/暖光及中环宽景混合，至少应拆出 286，284/285 也需按同视角标准判断。"
+  },
+  {
+    "group": "SKY-8af0eecb67eb",
+    "ids": [
+      290,
+      291,
+      292,
+      293,
+      294,
+      295,
+      296,
+      297
+    ],
+    "files": [
+      "photos/香港/pexels-kirandeepsingh-35123390.jpg",
+      "photos/香港/pexels-kirandeepsingh-35182463.jpg",
+      "photos/香港/pexels-kirandeepsingh-35213575.jpg",
+      "photos/香港/pexels-kirandeepsingh-35228741.jpg",
+      "photos/香港/pexels-kirandeepsingh-35262286.jpg",
+      "photos/香港/pexels-kirandeepsingh-35262294.jpg",
+      "photos/香港/pexels-kirandeepsingh-35279289.jpg",
+      "photos/香港/pexels-kirandeepsingh-35295487.jpg"
+    ],
+    "decision": "待细分",
+    "reason": "同一组包含湾仔与中环；同主体子集及天气连续性可保留，建议按 290/291/293/296/297 与 292/294/295 进一步检查。"
+  },
+  {
+    "group": "SKY-374bcd348ff1",
+    "ids": [
+      307,
+      308
+    ],
+    "files": [
+      "photos/香港/Victoria_Harbour,_Hong_Kong_(3819835611).jpg",
+      "photos/香港/Victoria_Harbour,_Hong_Kong_(3819839107).jpg"
+    ],
+    "decision": "保留合理",
+    "reason": "同系列湾仔取景，主体连续重叠，保守同组合理。"
+  },
+  {
+    "group": "SKY-2a7891cda968",
+    "ids": [
+      310,
+      311
+    ],
+    "files": [
+      "photos/香港/Victoria_Harbour_08-04-2023(1).jpg",
+      "photos/香港/Victoria_Harbour_08-04-2023(2).jpg"
+    ],
+    "decision": "建议拆分",
+    "reason": "同日分别拍湾仔和中环，楼群不同，near_dup_of 的存在不能代替图像证据。"
+  },
+  {
+    "group": "SKY-408c752cd292",
+    "ids": [
+      322,
+      323
+    ],
+    "files": [
+      "photos/香港/wang-binghua-ez4LiQ3QVbI-unsplash.jpg",
+      "photos/香港/wang-binghua-i4j2hwGfMjQ-unsplash.jpg"
+    ],
+    "decision": "保留合理",
+    "reason": "中环建筑大面积重叠、类似阴天光照，近邻视角保留合理。"
+  },
+  {
+    "group": "SKY-92dbcc14860c",
+    "ids": [
+      327,
+      328
+    ],
+    "files": [
+      "photos/香港/香港_香港星光大道上远望_-_panoramio_(1).jpg",
+      "photos/香港/香港星光大道上望海滨花园_-_panoramio.jpg"
+    ],
+    "decision": "保留合理",
+    "reason": "同一系列的湾仔宽景/近景，建筑与雾天条件相近，保留合理。"
+  },
+  {
+    "group": "NYC-e81db58db77b",
+    "ids": [
+      337,
+      338,
+      339,
+      340
+    ],
+    "files": [
+      "photos/曼哈顿/2024-05-01_-_Skyline_view_from_Hudson_River_-_02.jpg",
+      "photos/曼哈顿/2024-05-01_-_Skyline_view_from_Hudson_River_-_03.jpg",
+      "photos/曼哈顿/2024-05-01_-_Skyline_view_from_Hudson_River_-_06.jpg",
+      "photos/曼哈顿/2024-05-01_-_Skyline_view_from_Hudson_River_-_08.jpg"
+    ],
+    "decision": "待细分",
+    "reason": "同日系列但含 Hudson Yards 与其他中城楼群；337/338、339/340 可进一步核对，不能把整个组都称为近重复。"
+  },
+  {
+    "group": "NYC-93ce0d7b15cf",
+    "ids": [
+      376,
+      377,
+      378
+    ],
+    "files": [
+      "photos/曼哈顿/Midtown_Manhattan_Skyline_560.jpg",
+      "photos/曼哈顿/Midtown_Manhattan_Skyline_568.jpg",
+      "photos/曼哈顿/Midtown_Manhattan_Skyline_575.jpg"
+    ],
+    "decision": "保留合理",
+    "reason": "中城同系列连续视角、光照接近，主体大面积重叠，保留合理。"
+  },
+  {
+    "group": "NYC-a8cdc20cc120",
+    "ids": [
+      379,
+      380,
+      381
+    ],
+    "files": [
+      "photos/曼哈顿/Midtown_Manhattan_Skyline_658.jpg",
+      "photos/曼哈顿/Midtown_Manhattan_Skyline_685.jpg",
+      "photos/曼哈顿/Midtown_Manhattan_Skyline_702.jpg"
+    ],
+    "decision": "保留合理",
+    "reason": "同系列中城近邻取景，宜同组保留。"
+  },
+  {
+    "group": "NYC-ab573ffdd66c",
+    "ids": [
+      396,
+      397,
+      398
+    ],
+    "files": [
+      "photos/曼哈顿/Roosevelt_Island,_New_York,_NY,_USA_-_panoramio_-_Sergei_Gussev_(29).jpg",
+      "photos/曼哈顿/Roosevelt_Island,_New_York,_NY,_USA_-_panoramio_-_Sergei_Gussev_(7).jpg",
+      "photos/曼哈顿/Roosevelt_Island,_New_York,_NY,_USA_-_panoramio_-_Sergei_Gussev_(8).jpg"
+    ],
+    "decision": "保留合理",
+    "reason": "罗斯福岛同系列建筑视角，保留合理。"
+  },
+  {
+    "group": "NYC-c59b5666a686",
+    "ids": [
+      399,
+      400,
+      401
+    ],
+    "files": [
+      "photos/曼哈顿/South_Manhatten_from_Staten_Island_Ferry_(New_York)_(45241720751).jpg",
+      "photos/曼哈顿/South_Manhatten_from_Staten_Island_Ferry_3_(New_York)_(43429224350).jpg",
+      "photos/曼哈顿/South_Manhatten_from_Staten_Island_Ferry_5_(New_York)_(44331459395).jpg"
+    ],
+    "decision": "保留合理",
+    "reason": "同系列渡轮视角，距离变化但建筑主体连续重叠，保守同组合理。"
+  },
+  {
+    "group": "HK-56c3958e5601",
+    "ids": [
+      408,
+      409
+    ],
+    "files": [
+      "photos/香港/Hong_Kong_Island_from_Kowloon_-_DSC00680.JPG",
+      "photos/香港/Hong_Kong_Island_from_Kowloon_-_DSC00692.JPG"
+    ],
+    "decision": "建议拆分",
+    "reason": "中环与湾仔不同主体、天气不同，缺少近重复证据。"
+  }
+]

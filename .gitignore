@@ -12,14 +12,18 @@
 # ---- 下载日志（关键信息已经写进 download_info.json）----
 *.log
 
-# ---- 将来训练产生的东西：模型权重、实验输出 ----
+# ---- 将来训练产生的东西：模型权重、实验输出、Colab 传输打包 ----
 *.pt
 *.pth
 *.ckpt
+*.zip
+colab/unet_train_val/
 runs/
 checkpoints/
 
 # ---- Python / Jupyter ----
+# uv 的环境目录（可以用 `uv sync` 重建；pyproject.toml、uv.lock、.python-version 要提交）
+.venv/
 __pycache__/
 *.pyc
 .ipynb_checkpoints/
