@@ -10,7 +10,7 @@
 
 - 一句话说明研究问题：在三座城市（香港、上海、曼哈顿）的天际线照片中挖去方形区域，用神经网络恢复被遮挡的图像内容
 - 说明任务难点：方洞截断建筑轮廓与天空交界，普通局部卷积缺少显式结构引导，且跳跃连接易把洞内零值污染传入解码器
-- 点出本文贡献：在传统 Telea 插值与基础 U-Net 之上，设计 **2 个创新模块**（洞外边缘引导 + Sobel 辅助损失、Attention U-Net 跳跃连接门控），完成 4 组系统消融实验，并额外引入 Partial Convolution 作为机制对照
+- 点出本文贡献：在传统 Telea 插值与基础 U-Net 之上，设计 **2 个创新模块**（洞外边缘引导 + Sobel 辅助损失、掩码感知 Mask-Aware Attention Gate 跳跃门控），完成 4 组纯神经网络消融（含同等训练量基线对照），并进一步提出原创的 **Telea 残差精修（Hybrid Telea + Residual U-Net）** 混合扩展探索（另备 Partial Convolution 机制对照）
 
 ---
 
@@ -56,7 +56,8 @@
 - 编码器 3 层（16 / 32 / 64 通道），瓶颈层 128，解码器对称，采用 Conv3×3 + GroupNorm(4) + ReLU
 - 损失：仅在洞内像素计算逐图归一化的 L1；Adam `lr=1e-4`，`batch_size=8`，`seed=42`
 - 训练过程：新数据从第 0 轮训起（`02_unet_baseline.ipynb` 0→30 轮，验证综合 MAE 21.93；`08_unet256_resume_to100.ipynb` RNG 重放接训至 100 轮，耐心值 8）
-- 正式基线结果（`unet_baseline_resume_result 100/`）：best_epoch=100，32px MAE **18.30**（MSE 853.96）/ 64px MAE **21.08**（MSE 1060.65）/ 综合 MAE **19.69**
+- 正式基线起点（`unet_baseline_resume_result 100/`）：best_epoch=100，32px MAE **18.30**（MSE 853.96）/ 64px MAE **21.08**（MSE 1060.65）/ 综合 MAE **19.69**
+- **同等训练量基线对照**（`colab/13_unet256_baseline_continue.ipynb`）：因模块一、模块二和组合版均从 ep.100 权重出发再训至多 100 轮，为排除「多训练 100 轮」的混淆因素，另设普通 4 通道 U-Net 从 ep.100 以完全相同的 `lr=5e-5`、`patience=15`、`max_epoch=100` 及 `rng=default_rng(42)` 续训，作为消融表的正式基线比较对象
 - 背景说明（不参与正式消融）：旧 290 张数据第 93 轮基础 U-Net 综合 MAE 为 19.1562（对应旧 Telea 15.6594）；另在旧数据上做过局部 GAN A/B 对照，第 68 轮 MAE 仅差 0.0034，对像素重建精度无显著收益，故不纳入正式消融
 
 ### 3.3 模块一：洞外边缘引导 + Sobel 辅助损失（Edge-Guided U-Net）
@@ -67,16 +68,20 @@
 - **关键调试发现（可写进方法/消融分析）**：初期 `EDGE_WEIGHT=0.1` 时 Sobel 损失量级（~0.0008）远小于 L1（~0.076），14 轮早停仅达 19.46；调大权重至 5.0 并降低学习率至 5e-5 后有效发挥边缘约束作用，验证综合 MAE 降至 **18.33**（较基础改善 **1.36**）
 - **参考文献**：EdgeConnect（Nazeri et al., ICCV Workshop 2019）
 
-### 3.4 模块二：Attention U-Net（跳跃连接注意力门控）与组合模型
-- **问题**：普通 U-Net 的跳跃连接（Skip Connection）将编码器浅层特征直接拼接到解码器，洞内零值造成的失真特征容易污染重建
-- **结构设计**（`colab/10_unet256_attention.ipynb`）：保持 4 通道输入，在 3 个跳跃连接处加入软注意力门控 Attention Gate（`att3(64,128,32)`、`att2(32,64,16)`、`att1(16,32,8)`），利用解码器高层特征作为 gating signal 与编码器跳跃特征融合，经 sigmoid 输出 [0, 1] 空间注意力图对跳跃特征加权，自动抑制洞区无效激活并强化可见结构上下文
-- **集成与训练**：从基础 U-Net 第 100 轮权重出发（编码器与解码器权重复制，Attention Gate 随机初始化）；沿用洞内 L1 损失，`lr=1e-4`、`patience=8`、`max_epoch=100`
-- **组合模型（M1 + M2）**（`colab/11_unet256_edge_attention.ipynb`）：同时启用 5 通道 Canny 边缘输入 + Sobel 辅助损失（`EDGE_WEIGHT=5.0`）与 3 处 Attention Gate，从基础模型第 100 轮权重出发（第 5 通道零初始化 + Attention Gate 随机初始化），超参与 M1 保持一致（`lr=5e-5`、`patience=15`、`max_epoch=100`）
-- **参考文献**：Attention U-Net（Oktay et al., MIDL 2018）
+### 3.4 模块二：Mask-Aware Attention U-Net（掩码感知跳跃门控）与组合模型
+- **问题**：普通 U-Net 的跳跃连接（Skip Connection）将编码器浅层特征直接拼接到解码器，洞内零值造成的失真特征容易污染重建；而原版 Attention U-Net（Oktay et al., 2018）面向医学图像分割，其门控单元无法显式感知空洞位置
+- **结构设计**（`colab/10_unet256_attention.ipynb`）：保持 4 通道输入，在 3 个跳跃连接处加入**掩码感知 Attention Gate**（`att3(64,128,32)`、`att2(32,64,16)`、`att1(16,32,8)`）；在经典 `Wx(x) + Wg(g)` 基础上新增掩码分支 `Wm(m)`（将空洞掩码按 `area` 模式缩放到当前分辨率，保留洞边界占比），经 BN + ReLU + 1×1 卷积 + sigmoid 输出 [0, 1] 空间注意力图对跳跃特征加权，显式抑制洞区受损激活并强化可见结构上下文（3 个 gate 共增加 8,291 参数、占比 1.69%，其中 `Wm` 仅 56 参数）
+- **集成与训练**：从基础 U-Net 第 100 轮权重出发（编码器与解码器 64/64 参数块完整复制，Mask-Aware Attention Gate 以 `seed=42` 随机初始化）；沿用洞内 L1 损失，超参与 M1 / 组合组 / 13 号基线对照完全统一：`lr=5e-5`、`patience=15`、`max_epoch=100`
+- **组合模型（M1 + M2）**（`colab/11_unet256_edge_attention.ipynb`）：同时启用 5 通道 Canny 边缘输入 + Sobel 辅助损失（`EDGE_WEIGHT=5.0`）与 3 处 Mask-Aware Attention Gate（与 10 号逐行一致），从基础模型第 100 轮权重出发（第 5 通道零初始化 + Mask-Aware Attention Gate 随机初始化），超参与 M1 保持一致（`lr=5e-5`、`patience=15`、`max_epoch=100`）
+- **参考文献**：改编自 Attention U-Net（Oktay et al., MIDL 2018）
 
-### 3.5 附加对照：Partial Convolution U-Net（不进 4 组消融，报告单列）
+### 3.5 附加扩展探索：Telea 残差精修 U-Net（原创混合架构，不进 4 组纯网络消融，报告单列）
+- **动机**：小样本条件下，Telea 在平坦天空与 32px 小洞误差极低，但易模糊建筑结构（MSE 偏高）；而神经网络能大幅降低大误差（MSE 全面优于 Telea），但在平滑区易有色差。因此提出粗到细混合思路——传统方法负责平滑背景初始化，网络只学残差修正建筑结构
+- **实现与零泄漏设计**（`colab/14_unet256_telea_residual.ipynb`）：先将洞内清零，仅用洞外可见像素跑 `cv2.inpaint(..., r=3, INPAINT_TELEA)`（代码内置洞内随机噪声替换断言确认零泄漏），输入 `[telea_rgb, mask]` 到与基础模型同参数量的 U-Net（483,619 参数）；最后一层 1×1 卷积**零初始化**，输出残差 `delta = tanh(output)`，预测为 `telea_rgb + delta`（推理/评估时截断至 `[0, 1]`），第 0 轮起点即精确对齐 Telea 17.99；从零训练至多 100 轮（`lr=2e-4` + CosineAnnealingLR 退火至 `2e-5`，`patience=15`）
+
+### 3.6 可选附加对照：Partial Convolution U-Net（不进 4 组消融，视时间选做）
 - **动机**：区别于在跳跃连接加门控的软抑制方式，Partial Convolution 在每一层卷积计算中直接屏蔽无效像素并按有效像素比例重归一化，同时逐层更新传播掩码使空洞收缩，从底层消除洞内零值污染
-- **实现与训练**（`colab/12_unet256_partial_conv.ipynb`）：编码器与解码器卷积替换为简化版 PartialConv；因卷积语义改变无法复用基础权重，从第 0 轮训练（先做 8 图 300 步过拟合自检；正式训练至多 60 轮，`lr=1e-3` + CosineAnnealingLR 退火至 `1e-4`，`patience=8`）
+- **实现与训练**（`colab/12_unet256_partial_conv.ipynb`）：编码器与解码器卷积替换为简化版 PartialConv；因卷积语义改变无法复用基础权重，从第 0 轮训练（先做 8 图 300 步过拟合自检；正式训练至多 100 轮以与基础 U-Net 从零训练的总轮数对齐，`lr=1e-3` + CosineAnnealingLR 退火至 `1e-4`，`patience=15`）
 - **参考文献**：Partial Convolutions（Liu et al., ECCV 2018）
 
 ---
@@ -88,11 +93,13 @@
 | 模型 | Best Epoch | 32px MAE | 64px MAE | 综合 MAE | 32px / 64px MSE | 数据来源 |
 |------|-----------|----------|----------|----------|-----------------|----------|
 | Telea（传统对照） | — | 16.16 | 19.81 | 17.99 | 923.32 / 1220.62 | `results/telea/validation_summary.csv` |
-| 基础 U-Net | 100 | 18.30 | 21.08 | 19.69 | 853.96 / 1060.65 | `unet_baseline_resume_result 100/comparison.csv` |
+| 基础 U-Net（ep.100 共同起点） | 100 | 18.30 | 21.08 | 19.69 | 853.96 / 1060.65 | `unet_baseline_resume_result 100/comparison.csv` |
+| 基础 U-Net（+100 轮同等预算对照） | 待填 | 待填 | 待填 | 待填 | 待填 | `unet256_baseline_continue_result/comparison.csv` |
 | U-Net + 边缘 M1 | 100 | 16.74 | 19.93 | **18.33** | **787.03 / 1015.95** | `unet256_edge_result/comparison.csv` |
 | U-Net + Attention M2 | 待填 | 待填 | 待填 | 待填 | 待填 | `unet256_attention_result/comparison.csv` |
 | U-Net + M1 + M2 | 待填 | 待填 | 待填 | 待填 | 待填 | `unet256_edge_attention_result/comparison.csv` |
-| *Partial Conv U-Net（附加对照）* | 待填 | 待填 | 待填 | 待填 | 待填 | `unet256_partial_result/comparison.csv` |
+| *Telea 残差精修 U-Net（混合扩展）* | 待填 | 待填 | 待填 | 待填 | 待填 | `unet256_telea_residual_result/comparison.csv` |
+| *Partial Conv U-Net（可选对照）* | 待填 | 待填 | 待填 | 待填 | 待填 | `unet256_partial_result/comparison.csv` |
 
 > 以上均为验证集三城等权结果。测试集（620 个固定洞）另列最终评分表，在所有模型定稿后一次性评出填入。
 
@@ -121,8 +128,8 @@
 ### 4.4 模块代价
 - **参数量增加**：
   - M1（边缘引导）：仅 `enc1` 首层卷积核多 1 个输入通道（16×1×3×3 = 144 参数），几乎零额外参数，但训练/推理前需计算 Canny 边缘
-  - M2（Attention Gate）：3 个门控块参数量及占比直接取 `unet256_attention_result/run.json` 中的 `attn_params` / `total_params`
-  - M1+M2 与 Partial Conv：直接取各自 `run.json` 的 `total_params`
+  - M2（Mask-Aware Attention Gate）：3 个门控块共 8,291 参数（占总参数 491,910 的 1.69%，其中新增掩码分支 `Wm` 仅 56 参数），详见 `unet256_attention_result/run.json`
+  - M1+M2（总参数 492,054，gate 占 1.68%）与 Partial Conv（总参数 483,475）：详见各自 `run.json`
 - **时间代价**：对比各组 T4 单轮训练耗时、收敛轮数及单图推理时间（ms）
 
 ---

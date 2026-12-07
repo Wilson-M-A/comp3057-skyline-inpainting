@@ -237,3 +237,24 @@ Proposal 已提交 Moodle，PDF 与 `archive/proposal/proposal.pdf` 逐字节相
 - 结果包：`~/Downloads/unet256_edge_result/`（注意第一轮的旧包已被这次覆盖，旧数字 19.46 只作历史记录）
 - 待办：MAX_EPOCH 提到 150 可能还有 0.2–0.3 收益，视时间决定
 - GAN 结论（再次确认）：对 MAE 无益，A/B 实验已证；仅感知质量需要时可作附加探索，不进消融
+
+
+---
+
+## 2026-12-08  11/12 号笔记本跑前检查
+
+- `12_unet256_partial_conv.ipynb` 修复：enc1 输入通道 4→3（原版必崩）；解码器 mask 传播改为同步上采样 + 通道级拼接（原版会把洞内重建特征再次清零）；重归一化改为标准 k²/sum(M)；过拟合检查加 assert，正式训练前重置种子
+- 12 号轮数 60→**100**、耐心 8→**15**（与基础 U-Net 从零训练总轮数对齐，避免因少训而吃亏）；预计 T4 3–4 小时，可选 A100
+- `11_unet256_edge_attention.ipynb`：超参保持与 09 一致（lr 5e-5 / 耐心 15 / EDGE_WEIGHT 5.0），模块定义与 09/10 逐行一致；新增 `torch.manual_seed(SEED)` 固定 gate 初始化，run.json 增加 start_mae、attn_params
+- **待处理的公平性问题**：
+  1. 模块一 / 组合版都是从基础 ep.100 再训 100 轮（总计 200 轮），需补一组「基础 U-Net 从 ep.100 以 lr 5e-5 / 耐心 15 续训 100 轮」的对照，否则 1.36 的提升可能部分来自多训练
+  2. 10 号（M2）用的是 lr 1e-4 / 耐心 8，且未设 torch 种子，与 09/11 不一致；跑完后视结果和时间决定是否以 5e-5 / 15 重跑
+
+## 2026-12-08  统一消融训练设置 + 新增 13 号对照
+
+- **10 号与 11 号升级为 Mask-Aware Attention Gate**（改编自 Oktay et al., 2018）：3 处跳跃连接 gate 新增 1×1 掩码分支 `Wm`（`area` 下采样对应分辨率空洞掩码），共多 56 参数（gate 总计 8,291 参数，占 1.69%）；10 号同时改为 lr 5e-5 / 耐心 15 并加 `torch.manual_seed(SEED)`、`run.json` 记录 `mask_aware=True` 与 `start_mae`；首次（原版 gate + 1e-4 / 8）的运行结果仅作参考，正式数字以 Mask-Aware 重跑为准
+- **新增 `13_unet256_baseline_continue.ipynb`**：普通 4 通道 U-Net 从 ep.100 续训，lr 5e-5 / 耐心 15 / 最多 100 轮，rng 从 seed 42 重新开始（不重放），与 09/10/11 每轮采样序列逐一相同；结果包 `unet256_baseline_continue_result.zip`
+- 本地已用真实 ep.100 权重核对 13 号起点 MAE 与 19.69 一致
+- 消融表的「基础 U-Net」正式比较对象改为 13 号结果；原 ep.100 的 19.69 作为「各组共同起点」列出
+- **新增 `14_unet256_telea_residual.ipynb`（方案 A：混合扩展探索，优先级高于 12 号 Partial Conv）**：仅用洞外可见像素跑 Telea（内置零泄漏断言，610 洞预计算仅 0.67s），同骨干 U-Net（483,619 参数）零初始化最后一层只学残差 `delta=tanh(output)`，第 0 轮起点精确对齐 Telea 17.9882；从零训至多 100 轮（lr 2e-4 + cosine 至 2e-5，耐心 15）；单元 6 附 5 列残差幅值热力图；结果包 `unet256_telea_residual_result.zip`
+- 运行顺序建议：11（现在）→ 13 / 10 重跑 / 14（三者互不依赖，可并行）→ 12（时间有余再跑）

@@ -25,30 +25,39 @@
 
 4 组正式消融：**基础 U-Net / +模块一（边缘） / +模块二（Attention） / +两者（边缘+Attention）**。Partial Conv 单独一行进报告，不进消融。
 
+> **统一训练设置**（09/10/11/13 相同）：从基础 U-Net ep.100 出发，lr=5e-5，耐心值 15，最多再训 100 轮，`rng=default_rng(42)` 重新开始（四组每轮采样序列逐一相同），`torch.manual_seed(42)`。
+
+### 同等训练量对照：基础 U-Net 续训（12/08）
+- [ ] `colab/13_unet256_baseline_continue.ipynb`：普通 4 通道 U-Net，不加任何模块，按上述统一设置续训；作为消融表中「基础 U-Net」一行的正式比较对象（排除「多训 100 轮」带来的提升）
+
 ### 模块一：边缘引导（已完成）
 - [x] `colab/09_unet256_edge.ipynb`：5 通道输入（遮挡 RGB + 掩码 + 洞外 Canny 边缘，洞及外扩 4px 清零）+ Sobel 辅助损失（权重 5.0）
   - 从基础模型 ep.100 权重出发，第 5 通道卷积核零初始化，lr=5e-5，训练 100 轮，耐心值 15
   - 验证综合 MAE **18.33**（已验证有效；可选待办：若时间充裕可续训至 150 轮观察是否再降 0.2–0.3）
   - 参考：EdgeConnect（Nazeri et al., ICCV Workshop 2019）
 
-### 模块二：Attention U-Net（12/08–12/10）
-- [ ] `colab/10_unet256_attention.ipynb`：4 通道输入，3 个跳跃连接处加 Attention Gate
-  - 从基础模型 ep.100 权重出发，Attention Gate 随机初始化，lr=1e-4，训练至多 100 轮，耐心值 8
-  - 参考：Attention U-Net（Oktay et al., MIDL 2018）
+### 模块二：Mask-Aware Attention U-Net（12/08–12/10）
+- [ ] `colab/10_unet256_attention.ipynb`：4 通道输入，3 个跳跃连接处加掩码感知 Attention Gate（`Wm` 分支显式注入对应分辨率空洞掩码，3 个 gate 共 8,291 参数、占比 1.69%，其中 `Wm` 仅 56 参数）
+  - 从基础模型 ep.100 权重出发，Mask-Aware Attention Gate 随机初始化（固定种子），lr=5e-5，训练至多 100 轮，耐心值 15
+  - 注：首次运行用的是原版 gate + lr=1e-4 / 耐心值 8（12/08 凌晨），该结果仅作参考，正式消融以掩码感知版 + 统一设置重跑为准
+  - 参考：改编自 Attention U-Net（Oktay et al., MIDL 2018）
 
 ### 模块一 + 二组合（12/09–12/12）
-- [ ] `colab/11_unet256_edge_attention.ipynb`：5 通道边缘输入 + Sobel 辅助损失（权重 5.0）+ 3 处 Attention Gate，完成 4 组消融的最后一组
-  - 从基础模型 ep.100 权重出发（第 5 通道零初始化 + Attention Gate 随机初始化），lr=5e-5，训练至多 100 轮，耐心值 15
+- [ ] `colab/11_unet256_edge_attention.ipynb`：5 通道边缘输入 + Sobel 辅助损失（权重 5.0）+ 3 处 Mask-Aware Attention Gate（与 10 号逐行一致），完成 4 组消融的最后一组
+  - 从基础模型 ep.100 权重出发（第 5 通道零初始化 + Mask-Aware Attention Gate 随机初始化），lr=5e-5，训练至多 100 轮，耐心值 15
 
-### 附加对照：Partial Convolution（12/11–12/13）
-- [ ] `colab/12_unet256_partial_conv.ipynb`：编码器与解码器卷积替换为 PartialConv，先过 8 图 300 步过拟合检查，再从零训练（60 轮上限，lr=1e-3 + cosine 退火至 1e-4，耐心值 8），单独一行进报告
+### 附加扩展探索（优先级高于 12 号）：Telea 残差精修（12/08–12/12）
+- [ ] `colab/14_unet256_telea_residual.ipynb`（方案 A，不进 4 组纯网络消融，报告单列）：先仅用洞外可见像素做 Telea 预填充（内置零泄漏断言），再输入同结构 4 通道 U-Net（483,619 参数），最后一层零初始化只学残差 `delta = tanh(output)`；第 0 轮起点即精确等于 Telea（17.99），从零训练至多 100 轮（`lr=2e-4` + cosine 退火至 `2e-5`，耐心值 15）；T4 约 1.5–2 小时
+
+### 可选附加对照：Partial Convolution（12/12–12/13，视剩余时间决定）
+- [ ] `colab/12_unet256_partial_conv.ipynb`：编码器与解码器卷积替换为 PartialConv，先过 8 图 300 步过拟合检查，再从零训练（100 轮上限，与基础 U-Net 从零训练的总轮数一致；lr=1e-3 + cosine 退火至 1e-4，耐心值 15），单独一行进报告
   - 参考：Partial Convolutions（Liu et al., ECCV 2018）
 
 ---
 
 ## 阶段 4：消融定稿与测试集评分（12/14–12/16）
 
-- [ ] 冻结 4 组正式消融方案（普通 U-Net、+边缘、+Attention、+两者）及附加对照（Partial Conv）
+- [ ] 冻结 4 组正式消融方案（13 同等预算基线、09 边缘、10 Mask-Aware Attention、11 组合）及附加扩展（14 Telea 残差精修；如已跑则含 12 Partial Conv）
 - [ ] 编写统一测试集评分笔记本，在同一批 **620 个固定测试洞**（62 张测试图 × 10）上对 Telea 与上述模型各评一次（**测试集只用这一次**）
 - [ ] 汇总指标：两种尺寸 MAE / MSE、各城成绩、成功和失败示例图
 - [ ] 验证演示流程：输入新照片与指定方洞，确保洞外像素逐位不变
