@@ -1,0 +1,156 @@
+# Report 写作备忘
+
+> 本文件记录 Report 各节要写什么、关键数字从哪里来、需要注意的表述。
+> 写 Report 时对照此文件逐节填充，完成一节打一个勾。
+> 格式要求：3–6 页 PDF，Times New Roman 12 号，单倍行距，两端对齐。
+
+---
+
+## 1. Introduction（引言）
+
+- 一句话说明研究问题：在三座城市（香港、上海、曼哈顿）的天际线照片中挖去方形区域，用神经网络恢复被遮挡的图像内容
+- 说明任务难点：方洞截断建筑轮廓与天空交界，普通局部卷积缺少显式结构引导，且跳跃连接易把洞内零值污染传入解码器
+- 点出本文贡献：在传统 Telea 插值与基础 U-Net 之上，设计 **2 个创新模块**（洞外边缘引导 + Sobel 辅助损失、Attention U-Net 跳跃连接门控），完成 4 组系统消融实验，并额外引入 Partial Convolution 作为机制对照
+
+---
+
+## 2. Data（数据）
+
+### 2.1 数据来源与划分
+- 三座城市：香港、上海、曼哈顿
+- 来源：Unsplash、Wikimedia Commons、Flickr（经 Openverse）、Pexels（报告与 README 需列明下载日期）
+- 总计 512 张：train 389 / val 61 / test 62（统一按 `splits_v2/manifest.csv` 读取）
+- 按原图和拍摄组划分，同一拍摄序列整组分配，防止同场景跨集合泄漏
+
+| 城市 | 训练 | 验证 | 测试 |
+|------|------|------|------|
+| 香港 | 99 | 21 | 21 |
+| 上海 | 92 | 9 | 10 |
+| 曼哈顿 | 198 | 31 | 31 |
+| 合计 | 389 | 61 | 62 |
+
+### 2.2 数据质量整理（可写进 Data 节）
+- **动机**：原始训练集（290 张）存在前景杂物、极端光照，且城市样本严重不平衡（上海仅 46 张）
+- **操作**：移除低质量图片，对训练集和验证集做针对性裁切（去除非天际线区域）；扩充上海（46→92）和曼哈顿（146→198）训练图
+- **结果**：训练集从 290 张增至 **389 张**；重建 `splits_v2/manifest.csv`、`splits_v2/fixed_masks.csv` 与 Colab 输入包（`colab/unet_train_val.zip`，SHA-256 `d08f14761b7433819891efdb5a98e65b987a906dc87851c965b163ddfb81975a`）；新验证集 Telea 综合 MAE 为 **17.99**
+- **注意表述**：裁切和扩充决策仅基于训练集和验证集观察，**全程未接触测试集**
+- **诚实说明**：验证集图片内容（47 张）同步做了裁切，新旧验证基准不可直接比较，旧数据结果仅作背景说明，两套数字分开报告
+
+### 2.3 评分方式
+- 训练图：短边缩到 256，每轮沿长边随机取 256×256 裁片，随机水平翻转，随机挖 32×32 或 64×64 像素方洞
+- 验证和测试：固定中心裁片，每张照片每种尺寸 5 个固定位置（坐标见 `splits_v2/fixed_masks.csv`）
+- 验证 61×10＝**610 洞**，测试 62×10＝**620 洞**
+- 指标：洞内像素 MAE 与 MSE（0–255 尺度，严格校验洞外像素零改动）；先算各城均值，再三城等权平均，最后 32px 与 64px 两档等权平均得到综合 MAE
+
+---
+
+## 3. Method（方法）
+
+### 3.1 Baseline：Telea 插值
+- OpenCV `cv2.inpaint`（`INPAINT_TELEA`，基于 Fast Marching Method 的传统扩散插值）
+- 验证集新基准：32px MAE **16.16**（MSE 923.32）/ 64px MAE **19.81**（MSE 1220.62）/ 综合 MAE **17.99**
+- 数据来源：`results/telea/validation_summary.csv`
+
+### 3.2 基础 U-Net
+- 输入 4 通道（遮挡 RGB，洞内清零 + 二值掩码），输出 3 通道 RGB（sigmoid 归一化至 [0, 1]）
+- 编码器 3 层（16 / 32 / 64 通道），瓶颈层 128，解码器对称，采用 Conv3×3 + GroupNorm(4) + ReLU
+- 损失：仅在洞内像素计算逐图归一化的 L1；Adam `lr=1e-4`，`batch_size=8`，`seed=42`
+- 训练过程：新数据从第 0 轮训起（`02_unet_baseline.ipynb` 0→30 轮，验证综合 MAE 21.93；`08_unet256_resume_to100.ipynb` RNG 重放接训至 100 轮，耐心值 8）
+- 正式基线结果（`unet_baseline_resume_result 100/`）：best_epoch=100，32px MAE **18.30**（MSE 853.96）/ 64px MAE **21.08**（MSE 1060.65）/ 综合 MAE **19.69**
+- 背景说明（不参与正式消融）：旧 290 张数据第 93 轮基础 U-Net 综合 MAE 为 19.1562（对应旧 Telea 15.6594）；另在旧数据上做过局部 GAN A/B 对照，第 68 轮 MAE 仅差 0.0034，对像素重建精度无显著收益，故不纳入正式消融
+
+### 3.3 模块一：洞外边缘引导 + Sobel 辅助损失（Edge-Guided U-Net）
+- **问题**：方洞截断建筑轮廓，纯像素 L1 易产生平滑模糊，网络缺少显式边缘方向与梯度约束
+- **输入设计**：先挖洞、再对遮挡图可见区域计算灰度 Canny 边缘（阈值 50 / 150）；将二值掩码向外膨胀 4 像素（`BORDER=4`）并将该区域边缘清零，防止方洞边界本身泄漏为虚假边缘；边缘图作为第 5 输入通道送入 U-Net
+- **辅助损失**：总损失 = 洞内像素 L1 + `EDGE_WEIGHT` × 洞内预测图与原图灰度 Sobel 梯度幅值的 L1 差（幅值计算加 `1e-6` 防止 `sqrt(0)` 处反向梯度无穷大导致 NaN）
+- **集成与训练**（`colab/09_unet256_edge.ipynb`）：从基础 U-Net 第 100 轮权重出发，仅将 `enc1` 首层卷积核扩至 5 通道且第 5 通道零初始化（保证起点与基础模型一致，约 19.69）；最终超参 `EDGE_WEIGHT=5.0`、`lr=5e-5`、`patience=15`、`max_epoch=100`
+- **关键调试发现（可写进方法/消融分析）**：初期 `EDGE_WEIGHT=0.1` 时 Sobel 损失量级（~0.0008）远小于 L1（~0.076），14 轮早停仅达 19.46；调大权重至 5.0 并降低学习率至 5e-5 后有效发挥边缘约束作用，验证综合 MAE 降至 **18.33**（较基础改善 **1.36**）
+- **参考文献**：EdgeConnect（Nazeri et al., ICCV Workshop 2019）
+
+### 3.4 模块二：Attention U-Net（跳跃连接注意力门控）与组合模型
+- **问题**：普通 U-Net 的跳跃连接（Skip Connection）将编码器浅层特征直接拼接到解码器，洞内零值造成的失真特征容易污染重建
+- **结构设计**（`colab/10_unet256_attention.ipynb`）：保持 4 通道输入，在 3 个跳跃连接处加入软注意力门控 Attention Gate（`att3(64,128,32)`、`att2(32,64,16)`、`att1(16,32,8)`），利用解码器高层特征作为 gating signal 与编码器跳跃特征融合，经 sigmoid 输出 [0, 1] 空间注意力图对跳跃特征加权，自动抑制洞区无效激活并强化可见结构上下文
+- **集成与训练**：从基础 U-Net 第 100 轮权重出发（编码器与解码器权重复制，Attention Gate 随机初始化）；沿用洞内 L1 损失，`lr=1e-4`、`patience=8`、`max_epoch=100`
+- **组合模型（M1 + M2）**（`colab/11_unet256_edge_attention.ipynb`）：同时启用 5 通道 Canny 边缘输入 + Sobel 辅助损失（`EDGE_WEIGHT=5.0`）与 3 处 Attention Gate，从基础模型第 100 轮权重出发（第 5 通道零初始化 + Attention Gate 随机初始化），超参与 M1 保持一致（`lr=5e-5`、`patience=15`、`max_epoch=100`）
+- **参考文献**：Attention U-Net（Oktay et al., MIDL 2018）
+
+### 3.5 附加对照：Partial Convolution U-Net（不进 4 组消融，报告单列）
+- **动机**：区别于在跳跃连接加门控的软抑制方式，Partial Convolution 在每一层卷积计算中直接屏蔽无效像素并按有效像素比例重归一化，同时逐层更新传播掩码使空洞收缩，从底层消除洞内零值污染
+- **实现与训练**（`colab/12_unet256_partial_conv.ipynb`）：编码器与解码器卷积替换为简化版 PartialConv；因卷积语义改变无法复用基础权重，从第 0 轮训练（先做 8 图 300 步过拟合自检；正式训练至多 60 轮，`lr=1e-3` + CosineAnnealingLR 退火至 `1e-4`，`patience=8`）
+- **参考文献**：Partial Convolutions（Liu et al., ECCV 2018）
+
+---
+
+## 4. Experiments（实验与结果）
+
+### 4.1 验证集消融结果表（610 个固定洞，三城等权）
+
+| 模型 | Best Epoch | 32px MAE | 64px MAE | 综合 MAE | 32px / 64px MSE | 数据来源 |
+|------|-----------|----------|----------|----------|-----------------|----------|
+| Telea（传统对照） | — | 16.16 | 19.81 | 17.99 | 923.32 / 1220.62 | `results/telea/validation_summary.csv` |
+| 基础 U-Net | 100 | 18.30 | 21.08 | 19.69 | 853.96 / 1060.65 | `unet_baseline_resume_result 100/comparison.csv` |
+| U-Net + 边缘 M1 | 100 | 16.74 | 19.93 | **18.33** | **787.03 / 1015.95** | `unet256_edge_result/comparison.csv` |
+| U-Net + Attention M2 | 待填 | 待填 | 待填 | 待填 | 待填 | `unet256_attention_result/comparison.csv` |
+| U-Net + M1 + M2 | 待填 | 待填 | 待填 | 待填 | 待填 | `unet256_edge_attention_result/comparison.csv` |
+| *Partial Conv U-Net（附加对照）* | 待填 | 待填 | 待填 | 待填 | 待填 | `unet256_partial_result/comparison.csv` |
+
+> 以上均为验证集三城等权结果。测试集（620 个固定洞）另列最终评分表，在所有模型定稿后一次性评出填入。
+
+### 4.2 各城与分区域分析
+
+**已测验证集各城 MAE / MSE（来源：各结果包 `by_city.csv`）**：
+
+| 洞尺寸 | 城市 | Telea MAE (MSE) | 基础 U-Net MAE (MSE) | +边缘 M1 MAE (MSE) | +Attention M2 | +M1+M2 |
+|--------|------|-----------------|----------------------|--------------------|---------------|--------|
+| 32px | 香港 | 14.13 (684.88) | 15.59 (616.43) | 14.46 (569.77) | 待填 | 待填 |
+| 32px | 上海 | 18.12 (1180.36) | 19.95 (981.93) | **17.99** (903.38) | 待填 | 待填 |
+| 32px | 曼哈顿 | 16.23 (904.73) | 19.35 (963.53) | 17.77 (887.93) | 待填 | 待填 |
+| 64px | 香港 | 18.39 (1018.16) | 19.62 (917.11) | 18.86 (894.05) | 待填 | 待填 |
+| 64px | 上海 | 20.68 (1341.78) | 21.61 (1099.00) | **20.03** (1031.25) | 待填 | 待填 |
+| 64px | 曼哈顿 | 20.38 (1301.90) | 22.00 (1165.84) | 20.89 (1122.56) | 待填 | 待填 |
+
+- **当前亮点**：M1 在**上海**的 32px 和 64px MAE 均已反超 Telea；且在**三座城市、两种尺寸上的 MSE 全部优于 Telea**（说明神经网络大幅减少了大误差离群像素，而 Telea 仅在局部平滑区域的小误差中占优）
+- **解读限制**：上海验证集仅 9 张（45 洞/尺寸）、测试集仅 10 张，单图方差较大，结论需谨慎解读
+- **分区域分析**：如报告屋顶/天空交界、楼体、纯天空的分区域 MAE，需先核对旧区域标签 `results/validation_256/validation_regions.csv` 是否需要按 12/07 新 `fixed_masks.csv` 重建
+
+### 4.3 成功与失败案例
+- 各取 2–3 个典型案例，并排展示：遮挡图 / Telea / 基础 U-Net / 最佳消融模型 / 原图
+- 素材来源：`unet_baseline_resume_result 100/examples_fixed.png`、`unet256_edge_result/examples.png` 及后续各组 `examples.png`（最终测试集可统一出对比图）
+- 失败情况重点记录：建筑线条错位、密集玻璃幕墙纹理过密或平滑、雾天低对比度 Canny 漏检、夜景灯光模糊
+
+### 4.4 模块代价
+- **参数量增加**：
+  - M1（边缘引导）：仅 `enc1` 首层卷积核多 1 个输入通道（16×1×3×3 = 144 参数），几乎零额外参数，但训练/推理前需计算 Canny 边缘
+  - M2（Attention Gate）：3 个门控块参数量及占比直接取 `unet256_attention_result/run.json` 中的 `attn_params` / `total_params`
+  - M1+M2 与 Partial Conv：直接取各自 `run.json` 的 `total_params`
+- **时间代价**：对比各组 T4 单轮训练耗时、收敛轮数及单图推理时间（ms）
+
+---
+
+## 5. Conclusion（结论）
+
+- 总结 4 组消融及 Partial Conv 对照的核心发现（边缘结构引导 vs 跳跃连接门控 vs 两者协同）
+- 诚实讨论局限：
+  - 训练集虽从 290 扩至 389 张，对高多样性城市建筑纹理仍偏少，上海验证/测试样本量小
+  - 在 32px 小洞与平坦天空区，传统 Telea 扩散插值仍具竞争力
+  - 实验受算力时间限制为单随机种子（`seed=42`），未做多种子方差估计
+- 未来方向：更大规模多城市数据集、更深骨干网络、结合感知损失（Perceptual Loss）或两阶段结构-纹理补全
+
+---
+
+## 6. References（参考文献）
+
+- Telea, A. (2004). An Image Inpainting Technique Based on the Fast Marching Method. *Journal of Graphics Tools*, 9(1), 23–34.
+- Oktay, O., Schlemper, J., Folgoc, L. L., Lee, M., Heinrich, M., Misawa, K., Mori, K., McDonagh, S., Hammerla, N. Y., Kainz, B., Glocker, B., & Rueckert, D. (2018). Attention U-Net: Learning Where to Look for the Pancreas. *MIDL 2018*.
+- Liu, G., Reda, F. A., Shih, K. J., Wang, T.-C., Tao, A., & Catanzaro, B. (2018). Image Inpainting for Irregular Holes Using Partial Convolutions. *ECCV 2018*.
+- Nazeri, K., Ng, E., Joseph, T., Qureshi, F. Z., & Ebrahimi, M. (2019). EdgeConnect: Structure Guided Image Inpainting using Edge Prediction. *ICCV Workshop 2019*.
+
+---
+
+## 写作注意事项
+
+1. **数字来源要标清**：每个 MAE / MSE 数字都要能追溯到对应 `run.json`、`comparison.csv`、`by_city.csv` 或 `validation_summary.csv`
+2. **区分已测量和待填**：尚未完成训练的模型和未解封的测试集结果一律标「待填」
+3. **新旧数据分开报告**：290 张旧数据的第 93 轮结果（19.1562）和旧 Telea（15.6594）仅作背景参考，不参与正式消融比较
+4. **不能说"测试集上验证后才做调整"**：数据清洗、裁切与超参调整全部基于训练集和验证集
+5. **负面结果照实写**：若模块二、组合或 Partial Conv 无增益，也要如实分析原因，不影响评分
