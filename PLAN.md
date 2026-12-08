@@ -93,7 +93,7 @@
 
 - [ ] 报告（3–6 页 PDF，对照 `report.md` 逐节完成）：引言、数据、方法、消融结果与分析、结论；引用 Telea（2004）、EdgeConnect（Nazeri et al., 2019）、Attention U-Net（Oktay et al., 2018）、Partial Conv（Liu et al., 2018）
 - [ ] 视频（约 3 分钟）：问题 20s、基础演示 40s、模块各 30s、消融结果 40s、失败案例 20s
-- [ ] README：环境配置、复现命令、随机种子、数据来源与下载日期
+- [x] README：环境配置、复现命令、随机种子、数据来源与下载日期、核心图表与 12 份冻结权重（`README.md`，已就绪可直接推送 GitHub）
 - [ ] AI 使用证据：整理并补齐阶段性 `git commit` 历史 + 导出对话记录
 - [ ] 留 12/19 一天缓冲检查，确保 12/20 23:59 前提交
 

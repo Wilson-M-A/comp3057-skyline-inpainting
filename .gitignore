@@ -8,6 +8,10 @@
 *.png
 *.gif
 *.webp
+!results/validation_analysis/fig4_val_comparison_grid.png
+!results/validation_analysis/fig5_rooftop_failure_cases.png
+!results/test_final/test_success_cases.png
+!results/test_final/test_failure_cases.png
 
 # ---- 下载日志（关键信息已经写进 download_info.json）----
 *.log
@@ -17,6 +21,19 @@
 *.pth
 *.ckpt
 *.zip
+# 放行 12 份轻量冻结权重（合计 ~27 MB），确保 GitHub 克隆后可直接运行 demo_inpaint.py 与复现评测
+!unet_baseline_resume_result 100/best.pt
+!unet256_baseline_continue_result 200/best.pt
+!unet256_edge_result/best.pt
+!unet256_attention_result new10/best.pt
+!unet256_edge_attention_result/best.pt
+!unet256_telea_residual_result 14/best.pt
+!unet256_telea_res_fusion_result15/best.pt
+!unet256_telea_res_gan_result 16/best_mae.pt
+!unet256_telea_res_gan_result 16/final_gan.pt
+!unet256_multiprior_noffc_result 18/best.pt
+!unet256_multiprior_ffc_result 17/best.pt
+!unet256_multiprior7_axial_ffc_result 19/best.pt
 colab/unet_train_val/
 runs/
 checkpoints/
