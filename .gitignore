@@ -45,6 +45,13 @@ __pycache__/
 *.pyc
 .ipynb_checkpoints/
 
+# ---- 本地私人工作笔记（仅留本地，不上传公开仓库）----
+PAPER_PLAN.md
+CLAUDE.md
+PLAN.md
+report.md
+archive/COMP3057_天际线图像补全_项目交接文档.*
+
 # ---- 系统和编辑器 ----
 .DS_Store
 .idea/

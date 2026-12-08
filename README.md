@@ -122,7 +122,7 @@ Inspecting the 6 hardest $64 \times 64$ test holes highlights three clear physic
   - **Manhattan (曼哈顿)**: 198 train / 31 val / 31 test (260 total)
   - **Total**: **389 train / 61 val (610 fixed holes) / 62 test (620 fixed holes)**
 - **Leakage Prevention**: Photos are grouped by shooting sequence and near-duplicate visual check (`splits_v2/README.md`) so all views from the same shooting session stay on one side of the split. All evaluation scripts read strictly from `splits_v2/manifest.csv` and `splits_v2/fixed_masks.csv` with SHA-1 file verification.
-- **Data Hygiene**: Training/validation curation and cropping (2026-12-01 & 2026-12-06) were performed strictly without viewing or modifying the 62 test photos. The test set was evaluated **exactly once** after freezing all checkpoints at commit `97b03ef` (audit log: `results/test_final/test_eval_receipt.json`).
+- **Data Hygiene**: Training/validation curation and cropping (2026-12-01 & 2026-12-06) were performed strictly without viewing or modifying the 62 test photos. The test set was evaluated **exactly once** after freezing all checkpoints (SHA-256 audit log: `results/test_final/test_eval_receipt.json`).
 
 ### Image Sources, Licenses & Download Dates (All 512 Photos)
 
@@ -199,10 +199,6 @@ uv run python src/eval_test_once.py --confirm-one-shot-test
 ```text
 .
 ├── README.md                          # Project overview, results, provenance & reproduction guide
-├── PLAN.md                            # Chronological project plan & milestones
-├── CLAUDE.md                          # Complete experiment log & engineering handoff journal
-├── report.md                          # Structured report notes & verified metric tables
-├── PAPER_PLAN.md                      # Post-course conference publication roadmap
 ├── pyproject.toml / uv.lock           # Reproducible Python 3.12 environment
 ├── src/
 │   ├── models.py                      # All 9 frozen PyTorch architectures, zero-leakage builders & metrics
