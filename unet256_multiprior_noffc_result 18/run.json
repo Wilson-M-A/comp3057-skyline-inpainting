@@ -1,0 +1,42 @@
+{
+  "module": "multiprior_noffc",
+  "mask_aware": true,
+  "ffc_bottleneck": false,
+  "priors": [
+    "telea",
+    "vertical",
+    "horizontal"
+  ],
+  "device": "Tesla T4",
+  "pytorch": "2.14.1+cu130",
+  "seed": 42,
+  "max_epoch": 100,
+  "patience": 15,
+  "lr": 0.0002,
+  "lr_schedule": "cosine_to_2e-5",
+  "batch_size": 8,
+  "telea_radius": 3,
+  "start_mae": 17.133941650390625,
+  "start_weights_tvh": [
+    0.3333333457884241,
+    0.3333333457884241,
+    0.3333333457884241
+  ],
+  "best_epoch": 98,
+  "best_mae": 14.469325542449951,
+  "best_sharpness_ratio": 0.5725246467825374,
+  "best_weights_tvh": [
+    0.2118697160189269,
+    0.31913065879071345,
+    0.4689996217508785
+  ],
+  "tta_mae32": 12.574593544006348,
+  "tta_mae64": 16.323068618774414,
+  "tta_mae": 14.44883108139038,
+  "total_params": 492825,
+  "attn_params": 8291,
+  "train_count": 389,
+  "val_count": 61,
+  "validation_cases": 610,
+  "input_bundle_sha256": "d08f14761b7433819891efdb5a98e65b987a906dc87851c965b163ddfb81975a"
+}
