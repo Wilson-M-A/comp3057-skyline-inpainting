@@ -1,0 +1,25 @@
+{
+  "evaluated_at_utc": "2026-12-08T12:15:29.801234+00:00",
+  "split": "test",
+  "dry_run": false,
+  "git_head": "97b03ef20b88dfc3575686518a62cc1ef40c08b3",
+  "photos": 62,
+  "holes": 620,
+  "manifest_sha256": "98df1f168b57067d049a45456306654c568700317be6af4f51c8d44d644d5df3",
+  "fixed_masks_sha256": "ff4bf35c846b8f0eb2ce9aacb34e65fd500190900e35bb5eda3a0b973fb2d547",
+  "checkpoint_sha256s": {
+    "base_ep100": "f27b24c5bbf012804a6c3dc6027a8e49e4c8e3d25c887df97e909c8eb713d538",
+    "13_base_ep200": "e0e277bef38c770178df86bc069ef462ffaab98fb8f8494fbefda1139b1e25a1",
+    "09_edge": "c4aa472435401ef800e14a7bed99691c7aaed78f013d9b5f00d4df81e141e25a",
+    "10_attn": "444a18867314db25c520b1b296b81b68839ae0f2fad0ddd37cbf3f3e2923b11e",
+    "11_edge_attn": "953948041653fa6f5fbdcd5b85757859be8ccb5140dc6813fc58818858d3b32a",
+    "14_telea_res": "a43467333df6030c40dac74465d82d8370e0c48473ecfd8a28a7e1e14b1da503",
+    "15_fusion": "d65fee6fd4d3454455a2c87fe5916aa9a1eb25bd5e7f90f0b718cd3bce266a8a",
+    "16_gan_best": "6edafffd893c0ab53d18c398b8fb1823cce32f4a9fdc69ac49767f7cf6d23fc2",
+    "16_gan_final": "07b1e2da40e09a9a138ac2b85280b09e568ce29792a389b5ba106ae7a0c264fb",
+    "18_mp3_noffc": "6f784e1e866a213adea0180ee365a2b6fdf906b2e8bbaba697fc8051d5a2c7ac",
+    "17_mp3_ffc": "9bf6c4224a90433c83d0037a125089ff8bb4556656a9aea2a290c6b8aff037b8",
+    "19_mp7_axial_ffc": "6315768c6f3179d65d6a5f81d4db3ea604244a078647dc8b42d65f984b4b4c17"
+  },
+  "elapsed_seconds": 848.71
+}

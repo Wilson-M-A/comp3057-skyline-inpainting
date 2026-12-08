@@ -83,7 +83,9 @@
 - [x] 运行本地验证集深度分析与 100% 复现性核验（`src/analyze_validation.py` → `results/validation_analysis/`）：全部 12 份 `.pt` 权重复现精度 ≤ 0.0001 MAE，补齐 PSNR / SSIM / Sobel 锐度 / CPU 单图延迟、三区域细分、门控可解释性与 5,000 次分层配对 Bootstrap 95% CI，并生成 5 套报告图表
 - [x] 编写统一一次性测试集评分脚本 `src/eval_test_once.py`（默认锁定，需 `--confirm-one-shot-test` 解封；已通过 `--dry-run-val` 跑通全流程且零触碰测试集）
 - [x] 编写并验证单图推理演示 CLI `src/demo_inpaint.py`（洞外像素逐位不变断言通过，输出 6 列对比与门控图）
-- [ ] **待用户明确确认后解封运行一次**：`.venv/bin/python src/eval_test_once.py --confirm-one-shot-test`（62 张测试图 / 620 固定测试洞，测试集只用这一次）
+- [x] **一次性测试集最终评分完成（2026-12-08，commit `97b03ef`）**：运行 `.venv/bin/python src/eval_test_once.py --confirm-one-shot-test`（62 张未见测试图 / 620 固定洞，输出至 `results/test_final/`，附 SHA-256 审计回执 `test_eval_receipt.json`）
+  - 4 组纯网络消融排名与验证集 100% 一致：`#10 Mask-Aware M2`（**17.10**）显著优于同预算基线 `#13`（17.19，`-0.090`，p=99.9%）
+  - 最终冠军 `#19 + TTA` 实测综合 MAE **12.92**（单次 **12.96**；32px **10.40** / 64px **15.44**；PSNR **25.60 dB** / SSIM **0.6742**），较 Telea（16.00）降 **-3.08 (-19.2%)**（61/62 胜，p=100%），较基础 `#13`（17.19）降 **-4.27 (-24.8%)**（62/62 全胜）；轻量 `#18 + TTA`（493K）亦达 **12.98**（64px **15.38**），凸显纯方向性多先验在未裁切水面测试图上的极强鲁棒性
 
 ---
 
