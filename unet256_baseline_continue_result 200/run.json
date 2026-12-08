@@ -1,0 +1,20 @@
+{
+  "module": "baseline_continue",
+  "device": "Tesla T4",
+  "pytorch": "2.14.1+cu130",
+  "seed": 42,
+  "start_epoch": 100,
+  "max_epoch": 100,
+  "patience": 15,
+  "lr": 5e-05,
+  "batch_size": 8,
+  "start_mae": 19.68596076965332,
+  "best_epoch": 100,
+  "best_total_epoch": 200,
+  "best_mae": 18.284259796142578,
+  "total_params": 483619,
+  "train_count": 389,
+  "val_count": 61,
+  "validation_cases": 610,
+  "input_bundle_sha256": "d08f14761b7433819891efdb5a98e65b987a906dc87851c965b163ddfb81975a"
+}

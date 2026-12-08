@@ -1,0 +1,18 @@
+{
+  "module": "attention",
+  "mask_aware": true,
+  "device": "Tesla T4",
+  "pytorch": "2.14.1+cu130",
+  "seed": 42,
+  "max_epoch": 100,
+  "patience": 15,
+  "lr": 5e-05,
+  "batch_size": 8,
+  "start_mae": 26.205623626708984,
+  "best_epoch": 100,
+  "best_mae": 18.256397247314453,
+  "total_params": 491910,
+  "attn_params": 8291,
+  "train_count": 389,
+  "val_count": 61
+}

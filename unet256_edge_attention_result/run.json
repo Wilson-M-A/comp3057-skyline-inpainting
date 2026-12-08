@@ -1,0 +1,22 @@
+{
+  "module": "edge+attention",
+  "mask_aware": true,
+  "device": "Tesla T4",
+  "pytorch": "2.14.1+cu130",
+  "seed": 42,
+  "max_epoch": 100,
+  "patience": 15,
+  "lr": 5e-05,
+  "batch_size": 8,
+  "edge_weight": 5.0,
+  "canny_low": 50,
+  "canny_high": 150,
+  "border": 4,
+  "start_mae": 26.458576202392578,
+  "best_epoch": 100,
+  "best_mae": 18.27739906311035,
+  "total_params": 492054,
+  "attn_params": 8291,
+  "train_count": 389,
+  "val_count": 61
+}

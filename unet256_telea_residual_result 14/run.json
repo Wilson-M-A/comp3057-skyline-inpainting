@@ -1,0 +1,20 @@
+{
+  "module": "telea_residual",
+  "device": "Tesla T4",
+  "pytorch": "2.14.1+cu130",
+  "seed": 42,
+  "max_epoch": 100,
+  "patience": 15,
+  "lr": 0.0002,
+  "lr_schedule": "cosine_to_2e-5",
+  "batch_size": 8,
+  "telea_radius": 3,
+  "start_mae": 17.988094329833984,
+  "best_epoch": 94,
+  "best_mae": 15.276927471160889,
+  "total_params": 483619,
+  "train_count": 389,
+  "val_count": 61,
+  "validation_cases": 610,
+  "input_bundle_sha256": "d08f14761b7433819891efdb5a98e65b987a906dc87851c965b163ddfb81975a"
+}
