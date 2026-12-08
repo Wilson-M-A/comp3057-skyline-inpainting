@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="420" viewBox="0 0 900 420">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<style>text { font-family: "Helvetica Neue", Arial, sans-serif; fill: #1f2937; }.title { font-size: 15px; font-weight: 700; }.lbl { font-size: 12px; font-weight: 600; }.val { font-size: 10px; font-weight: 600; }.axis { font-size: 11px; fill: #4b5563; }</style>
+<text x="450.0" y="26" text-anchor="middle" class="title">Validation MAE by Semantic Skyline Region (All 610 Holes, Highlighting the Rooftop Bottleneck)</text>
+<rect x="72" y="40" width="12" height="10" fill="#9ca3af" rx="2"/>
+<text x="88" y="49" class="axis">Telea</text>
+<rect x="212" y="40" width="12" height="10" fill="#f59e0b" rx="2"/>
+<text x="228" y="49" class="axis">Base #13</text>
+<rect x="352" y="40" width="12" height="10" fill="#10b981" rx="2"/>
+<text x="368" y="49" class="axis">TeleaRes #14</text>
+<rect x="492" y="40" width="12" height="10" fill="#2563eb" rx="2"/>
+<text x="508" y="49" class="axis">MP3+FFC #17</text>
+<rect x="632" y="40" width="12" height="10" fill="#dc2626" rx="2"/>
+<text x="648" y="49" class="axis">MP7+Axial+FFC #19 (TTA)</text>
+<line x1="72" y1="340.0" x2="852" y2="340.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="64" y="344.0" text-anchor="end" class="axis">0</text>
+<line x1="72" y1="305.2" x2="852" y2="305.2" stroke="#e5e7eb" stroke-width="1"/>
+<text x="64" y="309.2" text-anchor="end" class="axis">4</text>
+<line x1="72" y1="270.5" x2="852" y2="270.5" stroke="#e5e7eb" stroke-width="1"/>
+<text x="64" y="274.5" text-anchor="end" class="axis">8</text>
+<line x1="72" y1="235.8" x2="852" y2="235.8" stroke="#e5e7eb" stroke-width="1"/>
+<text x="64" y="239.8" text-anchor="end" class="axis">12</text>
+<line x1="72" y1="201.0" x2="852" y2="201.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="64" y="205.0" text-anchor="end" class="axis">16</text>
+<line x1="72" y1="166.2" x2="852" y2="166.2" stroke="#e5e7eb" stroke-width="1"/>
+<text x="64" y="170.2" text-anchor="end" class="axis">20</text>
+<line x1="72" y1="131.5" x2="852" y2="131.5" stroke="#e5e7eb" stroke-width="1"/>
+<text x="64" y="135.5" text-anchor="end" class="axis">24</text>
+<line x1="72" y1="96.8" x2="852" y2="96.8" stroke="#e5e7eb" stroke-width="1"/>
+<text x="64" y="100.8" text-anchor="end" class="axis">28</text>
+<line x1="72" y1="62.0" x2="852" y2="62.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="64" y="66.0" text-anchor="end" class="axis">32</text>
+<rect x="72" y="62" width="780" height="278" fill="none" stroke="#9ca3af" stroke-width="1.2"/>
+<text x="28" y="201.0" text-anchor="middle" class="axis" transform="rotate(-90 28 201.0)">Hole-Only MAE (0-255)</text>
+<rect x="105.0" y="314.5" width="34" height="25.5" fill="#9ca3af" rx="2"/>
+<text x="122.0" y="309.5" text-anchor="middle" class="val">2.93</text>
+<rect x="145.0" y="295.1" width="34" height="44.9" fill="#f59e0b" rx="2"/>
+<text x="162.0" y="290.1" text-anchor="middle" class="val">5.17</text>
+<rect x="185.0" y="321.3" width="34" height="18.7" fill="#10b981" rx="2"/>
+<text x="202.0" y="316.3" text-anchor="middle" class="val">2.16</text>
+<rect x="225.0" y="326.4" width="34" height="13.6" fill="#2563eb" rx="2"/>
+<text x="242.0" y="321.4" text-anchor="middle" class="val">1.57</text>
+<rect x="265.0" y="327.4" width="34" height="12.6" fill="#dc2626" rx="2"/>
+<text x="282.0" y="322.4" text-anchor="middle" class="val">1.45</text>
+<text x="202.0" y="360" text-anchor="middle" class="lbl">Pure Sky / Water</text>
+<text x="202.0" y="376" text-anchor="middle" class="axis">(n = 162 holes)</text>
+<rect x="365.0" y="113.0" width="34" height="227.0" fill="#9ca3af" rx="2"/>
+<text x="382.0" y="108.0" text-anchor="middle" class="val">26.13</text>
+<rect x="405.0" y="117.7" width="34" height="222.3" fill="#f59e0b" rx="2"/>
+<text x="422.0" y="112.7" text-anchor="middle" class="val">25.59</text>
+<rect x="445.0" y="142.7" width="34" height="197.3" fill="#10b981" rx="2"/>
+<text x="462.0" y="137.7" text-anchor="middle" class="val">22.71</text>
+<rect x="485.0" y="153.8" width="34" height="186.2" fill="#2563eb" rx="2"/>
+<text x="502.0" y="148.8" text-anchor="middle" class="val">21.44</text>
+<rect x="525.0" y="156.6" width="34" height="183.4" fill="#dc2626" rx="2"/>
+<text x="542.0" y="151.6" text-anchor="middle" class="val">21.11</text>
+<text x="462.0" y="360" text-anchor="middle" class="lbl">Building Facade / Urban</text>
+<text x="462.0" y="376" text-anchor="middle" class="axis">(n = 285 holes)</text>
+<rect x="602.0" y="64" width="240.0" height="274" fill="#fef2f2" opacity="0.65"/>
+<rect x="625.0" y="184.7" width="34" height="155.3" fill="#9ca3af" rx="2"/>
+<text x="642.0" y="179.7" text-anchor="middle" class="val">17.87</text>
+<rect x="665.0" y="178.4" width="34" height="161.6" fill="#f59e0b" rx="2"/>
+<text x="682.0" y="173.4" text-anchor="middle" class="val">18.60</text>
+<rect x="705.0" y="207.1" width="34" height="132.9" fill="#10b981" rx="2"/>
+<text x="722.0" y="202.1" text-anchor="middle" class="val">15.30</text>
+<rect x="745.0" y="209.5" width="34" height="130.5" fill="#2563eb" rx="2"/>
+<text x="762.0" y="204.5" text-anchor="middle" class="val">15.02</text>
+<rect x="785.0" y="213.7" width="34" height="126.3" fill="#dc2626" rx="2"/>
+<text x="802.0" y="208.7" text-anchor="middle" class="val">14.54</text>
+<text x="722.0" y="360" text-anchor="middle" class="lbl">Rooftop / Skyline Edge</text>
+<text x="722.0" y="376" text-anchor="middle" class="axis">(n = 163 holes)</text>
+</svg>
