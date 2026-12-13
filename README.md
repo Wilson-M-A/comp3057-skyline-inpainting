@@ -14,7 +14,7 @@
   - Beats the same-budget pure-network Base U-Net (`#13`, `17.19`) by **-4.27 MAE (-24.8%)** (**62/62 test photos won**, $p = 100\%$).
 - **Rigorous 4-Group Pure-Network Ablation** (identical 200-epoch budget, `lr=5e-5`, `seed=42`):
   - **Mask-Aware Attention Gate (M2, `#10`)** is #1 on both validation (`18.26` vs `18.28`) and unseen test set (**`17.10` vs `17.19`**, `-0.090` MAE, 95% CI `[-0.152, -0.032]`, **$p = 99.9\%$**; 64px `-0.129`, $p = 99.98\%$) while adding only **8,291 parameters (1.69%)**.
-  - **Outer Canny Edge + Sobel Loss (M1, `#09`)** raises hole Sobel sharpness ratio by **+31.8% on test** (`0.400 → 0.527`) with a small L1 trade-off (`+0.038`), consistently rescued when combined with M2 (`#11`, `-0.070` vs `#09`, $p = 99.2\%$).
+  - **Outer Canny Edge + Sobel Loss (M1, `#09`)** raises hole Sobel sharpness ratio by **+31.9% on test** (`0.400 → 0.527`) with a small L1 trade-off (`+0.038`), consistently rescued when combined with M2 (`#11`, `-0.070` vs `#09`, $p = 99.2\%$).
 - **Interpretable Directional Prior Gating**: Without any semantic segmentation supervision, the pixel-wise Softmax gate automatically routes **horizontal continuation** (`69.8%–73.6%`) to sky/water bands, **vertical continuation** (`37.1%–51.3%`) to skyscraper facades, and cleanly partitions building silhouettes against the sky inside blind $64 \times 64$ holes.
 - **100% Local Reproducibility**: All 12 frozen `.pt` checkpoints are included (~27 MB total), verified with `strict=True`, and reproduce Colab validation MAEs within **$\le 0.0001$ MAE** on CPU.
 
@@ -144,28 +144,33 @@ Full per-image URLs, authors, licenses, SHA-1 hashes, and download dates are rec
 
 ## Quick Start & Reproducibility
 
-### 1. Environment Setup (Python 3.12 via `uv`)
+### 1. Environment Setup (`pip` or `uv`)
 
 ```bash
-# Install dependencies locked in pyproject.toml / uv.lock
+# Option A: minimal pip install (works on Windows/macOS/Linux CPU & Google Colab)
+pip install -r requirements.txt
+
+# Option B: exact Python 3.12 lockfile via uv
 uv sync
 ```
 
-Core dependencies: `torch>=2.14.1`, `torchvision>=0.29.1`, `opencv-python>=5.0`, `numpy>=2.5`, `pillow>=13.0`.
+Core dependencies: `torch>=2.0.0`, `numpy>=1.24.0`, `opencv-python>=4.8.0`, `pillow>=10.0.0`.
 All experiments use **`seed = 42`** across data splitting, fixed hole generation (`splits_v2/fixed_masks.csv`), PyTorch initialization, Colab training loops, and 5,000-resample Bootstrap CIs.
 
-### 2. Run the Standalone Completion Demo CLI (Works Out-of-the-Box on Any Photo)
+### 2. Run the Standalone Completion Demo CLI or `demo_quickstart.ipynb` (Works Out-of-the-Box)
 
-Because all 12 frozen checkpoints are included in this repository, you can immediately test our frozen `#19` champion on **any skyline image** (JPG or PNG):
+Because all 12 frozen checkpoints and four validation skyline samples (`demo_samples/`) are included in this repository, you can immediately test our frozen `#19` champion on CPU (~100 ms/image):
 
 ```bash
-uv run python src/demo_inpaint.py \
-  --image path/to/your_skyline.jpg \
-  --side 64 --center \
-  --out results/demo_output.png
+python src/demo_inpaint.py \
+  --image demo_samples/hk_rooftop_val.png \
+  --x 164 --y 34 --side 64 \
+  --out demo_outputs/hk_demo.png
 ```
 
-This runs OpenCV Telea, Base U-Net (`#13`), and our final `#19` model (with horizontal-flip TTA; pass `--no-tta` for single-pass), verifies byte-exact preservation of all observed pixels outside the hole, prints MAE / PSNR / SSIM / latency, and saves both the 6-panel comparison (`results/demo_output.png`) and standalone completed crop (`results/demo_output_completed.png`).
+Or open **[`demo_quickstart.ipynb`](demo_quickstart.ipynb)** (locally in Jupyter/VS Code or on Google Colab) and click **Run All** to verify all 12 frozen checkpoints (`strict=True`), run zero-leakage unit checks across all 6 input modes, and visualize completions across Hong Kong, Shanghai, and Manhattan samples.
+
+This runs OpenCV Telea, Base U-Net (`#13`), and our final `#19` model (with horizontal-flip TTA; pass `--no-tta` for single-pass), verifies byte-exact preservation of all observed pixels outside the hole, prints MAE / PSNR / SSIM / latency, and saves both the 6-panel comparison (`demo_outputs/hk_demo.png`) and standalone completed crop (`demo_outputs/hk_demo_completed.png`).
 
 ### 3. Reproduce Full Validation Analysis & Checkpoints Check (Requires Local `splits_v2/photos/`)
 

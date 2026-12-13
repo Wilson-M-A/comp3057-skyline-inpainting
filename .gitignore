@@ -12,6 +12,7 @@
 !results/validation_analysis/fig5_rooftop_failure_cases.png
 !results/test_final/test_success_cases.png
 !results/test_final/test_failure_cases.png
+!demo_samples/*.png
 
 # ---- 下载日志（关键信息已经写进 download_info.json）----
 *.log
@@ -50,6 +51,11 @@ PAPER_PLAN.md
 CLAUDE.md
 PLAN.md
 report.md
+report_zh.md
+report_final/
+submission/
+demo_outputs/
+video_script.md
 archive/COMP3057_天际线图像补全_项目交接文档.*
 
 # ---- 系统和编辑器 ----
