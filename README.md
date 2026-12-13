@@ -186,16 +186,18 @@ uv run python src/analyze_validation.py
 # Safe pipeline check on 10 validation holes only (never reads test images)
 uv run python src/eval_test_once.py --dry-run-val
 
-# Final locked test evaluation (requires explicit confirmation; refuses overwrite without --force)
-uv run python src/eval_test_once.py --confirm-one-shot-test
+# Final locked test evaluation (protected guard: refuses to overwrite archived results/test_final/
+# unless --force is explicitly passed)
+uv run python src/eval_test_once.py --confirm-one-shot-test --force
 ```
 
 ### 5. Retraining on Google Colab (T4 GPU)
 
-1. Package the 389 train + 61 val crops locally with `python colab/prepare_unet_data.py` (`colab/unet_train_val.zip`, SHA-256 `d08f14761b7433819891efdb5a98e65b987a906dc87851c965b163ddfb81975a`).
-2. Upload the zip (and `unet_baseline_resume_result 100/best.pt` for notebooks `09/10/11/13`) to the corresponding notebook in `colab/`:
-   - Pure-network 4-group ablation: `colab/13_unet256_baseline_continue.ipynb`, `09_unet256_edge.ipynb`, `10_unet256_attention.ipynb`, `11_unet256_edge_attention.ipynb`
-   - Hybrid & Multi-Prior track: `14_unet256_telea_residual.ipynb`, `15_unet256_telea_res_fusion.ipynb`, `16_unet256_telea_res_gan.ipynb`, `18_unet256_multiprior_noffc.ipynb`, `17_unet256_multiprior_ffc.ipynb`, `19_unet256_multiprior7_axial_ffc.ipynb`
+1. Package the 389 train + 61 val crops locally with `python colab/prepare_unet_data.py` (`colab/unet_train_val.zip`; deterministic ZIP metadata, content SHA-256 `ba31a5bbf4908ae8e5574be5ce1a87e286ca0ea240137d80c2c027aed4b1d1c7`, archived raw ZIP SHA-256 `d08f14761b7433819891efdb5a98e65b987a906dc87851c965b163ddfb81975a`). Notebooks `08`–`19` validate inner bundle contents (timestamp-independent).
+2. Upload the zip to the corresponding notebook in `colab/`:
+   - **Warm-start chain**: `colab/02_unet_baseline.ipynb` (ep. 1–30) → `colab/08_unet256_resume_to100.ipynb` (ep. 31–100), or upload the frozen ep. 100 checkpoint `unet_baseline_resume_result 100/best.pt` directly.
+   - **Formal 4-group pure-network ablation (M1 & M2)**: `colab/13_unet256_baseline_continue.ipynb`, `09_unet256_edge.ipynb`, `10_unet256_attention.ipynb`, `11_unet256_edge_attention.ipynb` (`12_unet256_partial_conv.ipynb` is an exploratory standalone reference excluded from the 4-group ablation).
+   - **Extended residual & directional multi-prior experiments**: `14_unet256_telea_residual.ipynb`, `15_unet256_telea_res_fusion.ipynb`, `16_unet256_telea_res_gan.ipynb`, `18_unet256_multiprior_noffc.ipynb`, `17_unet256_multiprior_ffc.ipynb`, `19_unet256_multiprior7_axial_ffc.ipynb`.
 
 ---
 

@@ -173,11 +173,11 @@ def render_fig1_training_curves(out_path: Path, telea_mae: float) -> None:
                 f'stroke="#111827" stroke-width="1.3" stroke-dasharray="6,4"/>'
             )
             lines.append(
-                f'<text x="{ox + pw - 6}" y="{ty - 5:.1f}" text-anchor="end" class="legend" fill="#111827">'
+                f'<text x="{ox + 8}" y="{ty - 6:.1f}" text-anchor="start" class="legend" font-weight="700" fill="#111827">'
                 f'Telea baseline ({telea_mae:.2f})</text>'
             )
 
-        # Curves
+        # Curves (plot exact untruncated values)
         for k, lbl, color, dash in series_cfg:
             pts = _read_history(by_key[k].ckpt_rel)
             off = x_offset_map.get(k, 0) if x_offset_map else 0
@@ -185,8 +185,7 @@ def render_fig1_training_curves(out_path: Path, telea_mae: float) -> None:
             for ep, val in pts:
                 ex = ep + off
                 if x_min <= ex <= x_max:
-                    clamped = max(y_min, min(y_max, val))
-                    coords.append(f"{sx(ex):.1f},{sy(clamped):.1f}")
+                    coords.append(f"{sx(ex):.1f},{sy(val):.1f}")
             if coords:
                 da = f' stroke-dasharray="{dash}"' if dash != "none" else ""
                 sw = "2.4" if k in ("10_attn", "19_mp7_axial_ffc") else "1.8"
@@ -195,10 +194,11 @@ def render_fig1_training_curves(out_path: Path, telea_mae: float) -> None:
                 )
 
         # Legend box top-right
-        lx = ox + pw - 196
-        ly = oy + 12
+        leg_w = 205 if show_telea else 195
+        lx = ox + pw - leg_w - 8
+        ly = oy + (32 if show_telea else 10)
         bh = 18 * len(series_cfg) + 12
-        lines.append(f'<rect x="{lx}" y="{ly}" width="188" height="{bh}" rx="4" fill="#ffffff" fill-opacity="0.92" stroke="#d1d5db"/>')
+        lines.append(f'<rect x="{lx}" y="{ly}" width="{leg_w}" height="{bh}" rx="4" fill="#ffffff" fill-opacity="0.94" stroke="#d1d5db"/>')
         for i, (_, lbl, color, dash) in enumerate(series_cfg):
             ry = ly + 17 + i * 18
             da = f' stroke-dasharray="{dash}"' if dash != "none" else ""
@@ -215,9 +215,9 @@ def render_fig1_training_curves(out_path: Path, telea_mae: float) -> None:
         x_min=1,
         x_max=100,
         y_min=18.0,
-        y_max=19.8,
+        y_max=21.0,
         x_ticks=[1, 20, 40, 60, 80, 100],
-        y_ticks=[18.0, 18.3, 18.6, 18.9, 19.2, 19.5, 19.8],
+        y_ticks=[18.0, 18.5, 19.0, 19.5, 20.0, 20.5, 21.0],
         show_telea=False,
         x_label="Fine-Tuning Epoch (from ep. 100 Base U-Net)",
     )
@@ -231,7 +231,7 @@ def render_fig1_training_curves(out_path: Path, telea_mae: float) -> None:
         x_min=1,
         x_max=120,
         y_min=13.8,
-        y_max=18.2,
+        y_max=18.4,
         x_ticks=[1, 20, 40, 60, 80, 100, 120],
         y_ticks=[14.0, 14.5, 15.0, 15.5, 16.0, 16.5, 17.0, 17.5, 18.0],
         show_telea=True,

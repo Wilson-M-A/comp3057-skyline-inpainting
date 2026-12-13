@@ -17,6 +17,24 @@ def read_csv(path):
         return list(csv.DictReader(handle))
 
 
+def _write_deterministic(archive: zipfile.ZipFile, name: str, payload: bytes) -> None:
+    """Write a ZIP entry with fixed metadata timestamp for reproducible hashing."""
+    info = zipfile.ZipInfo(filename=name, date_time=(2026, 12, 7, 0, 0, 0))
+    info.compress_type = zipfile.ZIP_STORED
+    archive.writestr(info, payload)
+
+
+def compute_bundle_content_sha256(zip_path: Path) -> str:
+    """Timestamp-independent SHA-256 over sorted filenames and file payloads."""
+    with zipfile.ZipFile(zip_path) as zf:
+        h = hashlib.sha256()
+        for name in sorted(zf.namelist()):
+            h.update(name.encode("utf-8"))
+            h.update(b"\x00")
+            h.update(hashlib.sha256(zf.read(name)).digest())
+    return h.hexdigest()
+
+
 def main():
     rows = [r for r in read_csv(SPLITS / 'manifest.csv') if r['split'] in ('train', 'val')]
     output = Path(__file__).with_name('unet_train_val.zip')
@@ -37,15 +55,18 @@ def main():
                     photo = photo.crop((x, y, x + 256, y + 256))
                 data = io.BytesIO()
                 photo.save(data, format='PNG')
-            archive.writestr(row['sha1'] + '.png', data.getvalue())
+            _write_deterministic(archive, row['sha1'] + '.png', data.getvalue())
             records.append({k: row[k] for k in ('sha1', 'file', 'city', 'split')})
         fixed = [r for r in read_csv(SPLITS / 'fixed_masks.csv') if r['split'] == 'val']
         baseline = read_csv(ROOT / 'results/telea/validation_scores.csv')
         if fixed != [{k: row[k] for k in fixed[0]} for row in baseline]:
             raise ValueError('Telea coordinates differ from the frozen validation masks')
-        archive.writestr('metadata.json', json.dumps({'images': records, 'validation': baseline}, ensure_ascii=False))
+        meta_bytes = json.dumps({'images': records, 'validation': baseline}, ensure_ascii=False).encode('utf-8')
+        _write_deterministic(archive, 'metadata.json', meta_bytes)
     temporary.replace(output)
-    print(output, output.stat().st_size, hashlib.sha256(output.read_bytes()).hexdigest(), flush=True)
+    raw_sha = hashlib.sha256(output.read_bytes()).hexdigest()
+    content_sha = compute_bundle_content_sha256(output)
+    print(output, output.stat().st_size, f'raw_sha256={raw_sha}', f'content_sha256={content_sha}', flush=True)
 
 
 if __name__ == '__main__':
