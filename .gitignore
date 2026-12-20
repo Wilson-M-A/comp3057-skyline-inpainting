@@ -1,8 +1,6 @@
-# 原则：git 只管代码、文档，以及"怎么得到数据"的记录（metadata、清单）；
-# 图片和能用脚本重新生成的东西都不进仓库。
-
-# ---- 图片：可以用 fetch_commons_v2.py 重新下载，或由脚本重新生成 ----
-# 以后要提交报告用的图（例如 results/figures/），在这里加一行 "!路径" 作为例外
+# Keep full-resolution photos and generated images local.
+*.JPG
+*.JPEG
 *.jpg
 *.jpeg
 *.png
@@ -57,7 +55,13 @@ submission/
 demo_outputs/
 video_script.md
 video_final/
-archive/COMP3057_天际线图像补全_项目交接文档.*
+/archive/
+/results/training_photo_review_*/
+/results/validation_256/
+/results/test_dry_run_val/
+/results/test_final_archived/
+/splits_v2/photos/
+/colab/01_unet_fixed_samples.ipynb
 
 # ---- 系统和编辑器 ----
 .DS_Store

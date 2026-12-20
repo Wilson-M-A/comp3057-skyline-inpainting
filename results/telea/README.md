@@ -1,6 +1,6 @@
 # 三城市天际线 Telea 验证基线
 
-从项目根目录运行 `.venv/bin/python src/eval_telea.py` 即可复现。实测使用 OpenCV 5.0.0、NumPy 2.5.4、Pillow 13.0.0。照片来自 `splits_v2/photos`，集合与原图编号来自同目录上一级的 `manifest.csv`。
+仓库已包含验证结果。若需要重新生成结果及训练示意图，请在独立副本中准备与 `splits_v2/manifest.csv` 匹配的训练和验证照片，分别放入 `splits_v2/photos/train/` 和 `splits_v2/photos/val/` 下的城市目录，再从项目根目录运行 `python src/eval_telea.py`。原实验使用 OpenCV 5.0.0、NumPy 2.5.4 和 Pillow 13.0.0。
 
 ## 复用同一批输入
 
@@ -12,4 +12,4 @@
 
 - `validation_scores.csv` 保存 61 张验证图共 610 次补全的掩码坐标、洞内 MAE 和 MSE。输入洞内像素置零，采用 OpenCV Telea，半径 3 像素，每次运行均校验洞外像素与原图一致。误差按洞内 RGB 通道计算，像素范围为 0–255。
 - `validation_summary.csv` 分别汇总 32 和 64 像素方洞。每张照片先对同尺寸的 5 个位置取均值。全部照片行给每张原图相同权重，三城等权行给每座城市相同权重。各城市和全部照片行中的标准差为照片均值之间的样本标准差。
-- `training_examples.png` 从左到右依次展示原图、遮挡输入和 Telea 补全。每座城市取训练集中按 SHA-1 排序的前两张，各演示一种尺寸，洞中心固定在裁片的 (128, 144)。文件名和坐标见 `training_examples.csv`。
+- 本地生成的 `training_examples.png` 从左到右依次展示原图、遮挡输入和 Telea 补全。每座城市取训练集中按 SHA-1 排序的前两张，各演示一种尺寸，洞中心固定在裁片的 (128, 144)。文件名和坐标见 `training_examples.csv`。

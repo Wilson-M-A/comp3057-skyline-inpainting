@@ -1,7 +1,5 @@
-# COMP3057 Urban Skyline Image Completion — Minimal Cross-Platform Dependencies
-# All core inference, verification, and evaluation scripts require only these 4 packages.
-# (Google Colab already pre-installs all four packages.)
+# CPU demo and model evaluation. The offline score check uses only the standard library.
 torch>=2.0.0
 numpy>=1.24.0
 opencv-python>=4.8.0
-pillow>=10.0.0
+pillow>=10.1.0

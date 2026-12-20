@@ -1,6 +1,6 @@
 # 三城市天际线数据划分
 
-按集合浏览照片可打开本目录下的 [训练集](photos/train/)、[验证集](photos/val/) 或 [测试集](photos/test/)。各集合均以城市为子目录保存照片副本，路径为 `photos/<集合>/<城市>/<原文件名>`。
+公开仓库提供 [训练集清单](train.txt)、[验证集清单](val.txt)、[测试集清单](test.txt) 和 [固定遮挡坐标](fixed_masks.csv)。完整照片需单独准备。照片在本地按 `photos/<集合>/<城市>/<原文件名>` 存放，集合名分别为 `train`、`val` 和 `test`。
 
 三个 TXT 文件每行记录一个 `photos/<城市>/<文件名>` 形式的原图标识。要读取集合内的照片，将集合名插入 `photos/` 和城市之间。训练时读取 `train.txt`，选择模型及训练轮次时读取 `val.txt`，确定模型后用 `test.txt` 做最终比较。
 
@@ -11,7 +11,7 @@
 | 曼哈顿 | 198 | 31 | 31 | 260 |
 | 合计 | 389 | 61 | 62 | 512 |
 
-2026-12-06 更正了两张训练图的城市归属，由香港改为上海。随后按[训练图质量检查](../results/training_photo_review_2026-12-06/检查汇总.txt)移出了三张照片，并按复核决定移出 205 号、保留 114／118／143／152 号，另按建议裁切了 39 张训练图。照片与对应的旧清单记录存放在[已移出训练集](../results/training_photo_review_2026-12-06/已移出训练集/)和[裁切前备份](../results/training_photo_review_2026-12-06/裁切前备份/)内。
+2026-12-06 将两张训练图的城市归属从香港更正为上海。质量复核后移除 4 张训练图，裁切 39 张训练图。最终的 512 张照片分属 425 个拍摄组，每组只出现在一个集合中。
 
 ## 2026-12-01 训练集补充
 
@@ -29,4 +29,6 @@
 
 ## 总清单字段
 
-`manifest.csv` 每行对应一张照片。`file`、`city`、`split`、`group` 和 `sha1` 分别为原图标识、城市、所属集合、分组及集合内照片副本的文件指纹。`eval_eligible` 表示能否进入验证或测试候选池，`train_only_reason` 记录仅用于训练的原因。初始照片的 `audit_id` 对应项目内 `results/group_audit/` 的复核编号，补充照片接续编号。`previous_group`、`previous_split` 和 `previous_near_dup_of` 用于追溯旧记录。原清单的来源、许可和待核对标记均随图保留。
+`manifest.csv` 每行对应一张照片。`file`、`city`、`split`、`group` 和 `sha1` 分别为原图标识、城市、所属集合、分组及集合内照片副本的文件指纹。`eval_eligible` 表示能否进入验证或测试候选池，`train_only_reason` 记录仅用于训练的原因。`audit_id` 是人工复核时分配的编号。`previous_group`、`previous_split` 和 `previous_near_dup_of` 用于追溯旧记录。原清单的来源、许可和待核对标记均随图保留。
+
+公开版 [manifest.csv](manifest.csv) 仅删去本机路径列 `source_path`。相同照片在公开版和课程归档中的 `sha1`、集合、拍摄组和顺序一致。[评估记录](../results/test_final/test_eval_receipt.json) 的 `manifest_sha256` 对应评估时使用的清单，`public_manifest_sha256` 对应公开清单。部分照片经过裁切，从来源链接重新下载的文件可能与清单中的指纹不同。

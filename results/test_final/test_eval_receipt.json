@@ -2,7 +2,7 @@
   "evaluated_at_utc": "2026-12-08T12:15:29.801234+00:00",
   "split": "test",
   "dry_run": false,
-  "git_head": "97b03ef20b88dfc3575686518a62cc1ef40c08b3",
+  "git_head": null,
   "photos": 62,
   "holes": 620,
   "manifest_sha256": "98df1f168b57067d049a45456306654c568700317be6af4f51c8d44d644d5df3",
@@ -21,5 +21,7 @@
     "17_mp3_ffc": "9bf6c4224a90433c83d0037a125089ff8bb4556656a9aea2a290c6b8aff037b8",
     "19_mp7_axial_ffc": "6315768c6f3179d65d6a5f81d4db3ea604244a078647dc8b42d65f984b4b4c17"
   },
-  "elapsed_seconds": 848.71
+  "elapsed_seconds": 848.71,
+  "public_manifest_sha256": "5b77753cf23e0efe032d45a4891e84007cc156582b2a091164a228d854d77084",
+  "publication_note": "Public copy. The original Git revision is withheld. manifest_sha256 identifies the manifest evaluated in the course archive. public_manifest_sha256 identifies the same records without the local source_path column. The masks, checkpoints and evaluation results are unchanged."
 }
